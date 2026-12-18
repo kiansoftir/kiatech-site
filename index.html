@@ -1,59 +1,112 @@
 
-<!-- REQUEST FORM -->
-<div class="form-box reveal">
+const EMAIL_DESTINATION = 'Kian.soft.ir@gmail.com';
 
-    <h3>درخواست مشاوره و دریافت دمو</h3>
+function doPost(e) {
+  try {
+    if (!e || !e.parameter) {
+      throw new Error('اطلاعات فرم دریافت نشد.');
+    }
 
-    <form id="requestForm"
-          method="POST"
-          action="https://script.google.com/macros/s/AKfycbztQE_kx0O_OWgwAos2NVC5B6RFWLerdv8LkN_Khh5QRMftD7kiVKP-9tUcjJYFDB-cPA/exec"
-          target="_blank">
+    const name = clean_(e.parameter.customerName);
+    const phone = normalizePhone_(e.parameter.customerPhone);
+    const business = clean_(e.parameter.customerBusiness);
+    const message = clean_(e.parameter.customerMessage);
 
-        <div class="form-grid">
+    if (!name || !/^09\d{9}$/.test(phone)) {
+      throw new Error('نام یا شماره همراه معتبر نیست.');
+    }
 
-            <div class="form-group">
-                <label for="customerName">نام و نام خانوادگی</label>
-                <input type="text"
-                       id="customerName"
-                       name="customerName"
-                       placeholder="نام خود را وارد کنید"
-                       required>
-            </div>
+    const date = Utilities.formatDate(
+      new Date(),
+      Session.getScriptTimeZone(),
+      'yyyy/MM/dd HH:mm:ss'
+    );
 
-            <div class="form-group">
-                <label for="customerPhone">شماره تماس</label>
-                <input type="tel"
-                       id="customerPhone"
-                       name="customerPhone"
-                       placeholder="مثلاً 09111234567"
-                       pattern="09[0-9]{9}"
-                       maxlength="11"
-                       required>
-            </div>
+    const subject = 'درخواست جدید دمو نرم‌افزار KiA TECH';
 
-            <div class="form-group full">
-                <label for="customerBusiness">نوع فعالیت یا کسب‌وکار</label>
-                <input type="text"
-                       id="customerBusiness"
-                       name="customerBusiness"
-                       placeholder="مثلاً فروشگاه، شرکت بازرگانی و ...">
-            </div>
+    const body =
+      'درخواست جدید از وب‌سایت KiA TECH\n\n' +
+      'نام و نام خانوادگی: ' + name + '\n' +
+      'شماره تماس: ' + phone + '\n' +
+      'نوع فعالیت: ' + (business || 'ثبت نشده') + '\n' +
+      'توضیحات: ' + (message || 'بدون توضیحات') + '\n' +
+      'تاریخ ثبت: ' + date;
 
-            <div class="form-group full">
-                <label for="customerMessage">توضیحات و درخواست شما</label>
-                <textarea id="customerMessage"
-                          name="customerMessage"
-                          placeholder="در صورت تمایل توضیحات بیشتری بنویسید..."></textarea>
-            </div>
+    const htmlBody = `
+      <div dir="rtl" style="font-family:Tahoma,Arial;line-height:2;text-align:right">
+        <h2 style="color:#172b4d">درخواست جدید دمو KiA TECH</h2>
+        <p><b>نام و نام خانوادگی:</b> ${escapeHtml_(name)}</p>
+        <p><b>شماره تماس:</b> ${escapeHtml_(phone)}</p>
+        <p><b>نوع فعالیت:</b> ${escapeHtml_(business || 'ثبت نشده')}</p>
+        <p><b>توضیحات:</b> ${escapeHtml_(message || 'بدون توضیحات')}</p>
+        <p><b>تاریخ ثبت:</b> ${escapeHtml_(date)}</p>
+        <hr>
+        <small>ارسال‌شده از وب‌سایت KiA TECH</small>
+      </div>
+    `;
 
-            <div class="form-group full">
-                <button type="submit" class="btn btn-gold">
-                    ثبت و ارسال درخواست
-                </button>
-            </div>
+    MailApp.sendEmail({
+      to: EMAIL_DESTINATION,
+      subject: subject,
+      body: body,
+      htmlBody: htmlBody,
+      name: 'KiA TECH'
+    });
 
-        </div>
+    return HtmlService.createHtmlOutput(`
+      <div dir="rtl" style="font-family:Tahoma;text-align:center;margin:50px auto;line-height:2">
+        <h3 style="color:green">درخواست شما با موفقیت ثبت شد.</h3>
+        <p>اطلاعات شما دریافت شد. کارشناسان KiA TECH در اسرع وقت با شما تماس خواهند گرفت.</p>
+      </div>
+    `);
 
-    </form>
+  } catch (err) {
+    return HtmlService.createHtmlOutput(`
+      <div dir="rtl" style="font-family:Tahoma;text-align:center;margin:50px auto;line-height:2">
+        <h3 style="color:#a02020">ارسال درخواست انجام نشد.</h3>
+        <p>${escapeHtml_(err.message || 'خطای نامشخص')}</p>
+        <p>لطفاً دوباره تلاش کنید یا از طریق واتساپ با ما تماس بگیرید.</p>
+      </div>
+    `);
+  }
+}
 
-</div>
+function normalizePhone_(value) {
+  let phone = String(value || '').trim();
+
+  const persian = '۰۱۲۳۴۵۶۷۸۹';
+  const arabic = '٠١٢٣٤٥٦٧٨٩';
+
+  phone = phone.replace(/[۰-۹]/g, d => persian.indexOf(d));
+  phone = phone.replace(/[٠-٩]/g, d => arabic.indexOf(d));
+
+  phone = phone.replace(/[\s\u200e\u200f\u202a-\u202e\-()]/g, '');
+
+  if (phone.startsWith('+98')) {
+    phone = '0' + phone.substring(3);
+  } else if (phone.startsWith('0098')) {
+    phone = '0' + phone.substring(4);
+  } else if (phone.startsWith('98') && phone.length === 12) {
+    phone = '0' + phone.substring(2);
+  }
+
+  return phone;
+}
+
+function clean_(value) {
+  return String(value || '')
+    .trim()
+    .replace(/[\u0000-\u001F\u007F]/g, '');
+}
+
+function escapeHtml_(value) {
+  return String(value || '').replace(/[&<>"']/g, function(c) {
+    return {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[c];
+  });
+}
