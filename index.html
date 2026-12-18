@@ -5,21 +5,133 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>کیاتک | نرم‌افزار حسابداری کیان‌افزار شمال</title>
 <style>
-  body { font-family: Tahoma, sans-serif; direction: rtl; text-align: right; margin: 0; padding: 0; background: #f5f7fb; color: #1f2937; }
-  header { background: #0b3d91; color: white; padding: 20px; text-align: center; }
-  main { max-width: 800px; margin: 30px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
-  h1 { color: #0b3d91; }
-  p { line-height: 1.8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Tahoma, sans-serif; direction: rtl; background: #f4f6fb; color: #1f2937; line-height: 1.9; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+  /* هدر و لوگو */
+  header { background: #0b3d91; color: #fff; padding: 16px 0; position: sticky; top: 0; z-index: 10; }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .logo-box { display: flex; align-items: center; gap: 12px; }
+  .logo-icon { width: 48px; height: 48px; background: #fff; color: #0b3d91; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: bold; }
+  .logo-text h1 { font-size: 1.4rem; }
+  .logo-text span { font-size: 0.85rem; opacity: 0.9; }
+  .header-phone { font-size: 1.1rem; direction: ltr; color: #fff; text-decoration: none; font-weight: bold; }
+
+  /* بخش اصلی */
+  .hero { padding: 60px 0; text-align: center; background: linear-gradient(180deg, #e9eefb, #f4f6fb); }
+  .hero h2 { font-size: 1.9rem; color: #0b3d91; margin-bottom: 15px; }
+  .hero p { max-width: 700px; margin: 0 auto 25px; color: #4b5563; font-size: 1.05rem; }
+  .btn { display: inline-block; background: #0b3d91; color: #fff; padding: 12px 26px; border-radius: 8px; text-decoration: none; font-weight: bold; }
+  .btn:hover { background: #092f73; }
+
+  /* بخش‌ها */
+  .section { padding: 50px 0; }
+  .section h3 { text-align: center; color: #0b3d91; font-size: 1.5rem; margin-bottom: 30px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .card { background: #fff; border-radius: 12px; padding: 22px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+  .card h4 { color: #0b3d91; margin-bottom: 10px; font-size: 1.1rem; }
+  .card p { color: #4b5563; font-size: 0.95rem; }
+
+  /* تماس */
+  .contact-box { background: #0b3d91; color: #fff; text-align: center; padding: 40px 20px; border-radius: 14px; }
+  .contact-box h3 { color: #fff; margin-bottom: 15px; }
+  .contact-box .phone { display: inline-block; background: #fff; color: #0b3d91; padding: 10px 24px; border-radius: 8px; font-size: 1.3rem; font-weight: bold; direction: ltr; text-decoration: none; margin-top: 10px; }
+
+  /* فوتر */
+  footer { text-align: center; padding: 20px; color: #6b7280; font-size: 0.9rem; }
 </style>
 </head>
 <body>
+
   <header>
-    <h1>کیاتک</h1>
-    <p>نرم‌افزار حسابداری کیان‌افزار شمال</p>
+    <div class="container header-inner">
+      <div class="logo-box">
+        <div class="logo-icon">ک</div>
+        <div class="logo-text">
+          <h1>کیاتک</h1>
+          <span>نرم‌افزار حسابداری</span>
+        </div>
+      </div>
+      <a href="tel:09113215623" class="header-phone">09113215623</a>
+    </div>
   </header>
-  <main>
-    <h2>به سایت ما خوش آمدید</h2>
-    <p>این نسخه اولیه سایت است. به‌زودی بخش‌های قابلیت‌ها، قیمت‌گذاری و دریافت دمو اضافه می‌شود.</p>
-  </main>
+
+  <section class="hero">
+    <div class="container">
+      <h2>نرم‌افزار حسابداری کیاتک</h2>
+      <p>محصولی از گروه نرم‌افزاری کیان‌افزار شمال؛ ساده، دقیق و متناسب با نیاز کسب‌وکارهای ایرانی.</p>
+      <a href="tel:09113215623" class="btn">تماس برای مشاوره و دریافت دمو</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h3>امکانات نرم‌افزار</h3>
+      <div class="grid">
+        <div class="card">
+          <h4>حسابداری عمومی</h4>
+          <p>ثبت خودکار اسناد، دفتر کل، دفتر معین، ترازنامه و صورت سود و زیان.</p>
+        </div>
+        <div class="card">
+          <h4>فروش و خرید</h4>
+          <p>مدیریت فاکتورها، برگشت از فروش و خرید، مشتریان و تأمین‌کنندگان.</p>
+        </div>
+        <div class="card">
+          <h4>خزانه‌داری و چک</h4>
+          <p>کنترل چک‌های دریافتی و پرداختی، مدیریت بانک‌ها و صندوق.</p>
+        </div>
+        <div class="card">
+          <h4>حقوق و دستمزد</h4>
+          <p>محاسبه خودکار حقوق، بیمه و مالیات کارکنان.</p>
+        </div>
+        <div class="card">
+          <h4>گزارش‌های مالیاتی</h4>
+          <p>تهیه گزارش‌های آماده برای ارائه به سازمان امور مالیاتی.</p>
+        </div>
+        <div class="card">
+          <h4>مدیریت انبار</h4>
+          <p>کنترل موجودی کالا، ورود و خروج انبار و کاردکس.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#fff;">
+    <div class="container">
+      <h3>چرا کیاتک؟</h3>
+      <div class="grid">
+        <div class="card">
+          <h4>استفاده آسان</h4>
+          <p>رابط کاربری ساده و فارسی، مناسب برای همه کاربران بدون نیاز به دانش تخصصی.</p>
+        </div>
+        <div class="card">
+          <h4>پشتیبانی واقعی</h4>
+          <p>پاسخ‌گویی تلفنی و راهنمایی مستقیم توسط تیم کیان‌افزار شمال.</p>
+        </div>
+        <div class="card">
+          <h4>به‌روزرسانی مستمر</h4>
+          <p>توسعه مداوم نرم‌افزار مطابق با قوانین جدید مالیاتی و نیاز بازار.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-box">
+        <h3>برای مشاوره، دریافت دمو یا خرید تماس بگیرید</h3>
+        <p>گروه نرم‌افزاری کیان‌افزار شمال</p>
+        <a href="tel:09113215623" class="phone">0911 321 5623</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © کیان‌افزار شمال — نرم‌افزار حسابداری کیاتک
+    </div>
+  </footer>
+
 </body>
 </html>
