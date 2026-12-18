@@ -4,45 +4,207 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>کیاتک | نرم‌افزار حسابداری کیان‌افزار شمال</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Tahoma, sans-serif; direction: rtl; background: #f4f6fb; color: #1f2937; line-height: 1.9; }
-  .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    direction: rtl;
+    background: #f0f4ff;
+    color: #1e293b;
+    line-height: 1.9;
+    overflow-x: hidden;
+  }
+  .container { max-width: 1050px; margin: 0 auto; padding: 0 20px; }
 
-  /* هدر و لوگو */
-  header { background: #0b3d91; color: #fff; padding: 16px 0; position: sticky; top: 0; z-index: 10; }
-  .header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-  .logo-box { display: flex; align-items: center; gap: 12px; }
-  .logo-icon { width: 48px; height: 48px; background: #fff; color: #0b3d91; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: bold; }
-  .logo-text h1 { font-size: 1.4rem; }
+  /* انیمیشن‌ها */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(11, 61, 145, 0.4); }
+    50% { box-shadow: 0 0 0 12px rgba(11, 61, 145, 0); }
+  }
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 12px rgba(255,255,255,0.3); }
+    50% { box-shadow: 0 0 25px rgba(255,255,255,0.7); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  .animate { animation: fadeUp 0.8s ease-out both; }
+  .delay-1 { animation-delay: 0.15s; }
+  .delay-2 { animation-delay: 0.3s; }
+  .delay-3 { animation-delay: 0.45s; }
+
+  /* نوار هشدار */
+  .warning-bar {
+    background: linear-gradient(90deg, #fff3cd, #ffe9a8);
+    color: #856404;
+    text-align: center;
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    border-bottom: 2px solid #ffeeba;
+  }
+
+  /* هدر */
+  header {
+    background: linear-gradient(135deg, #0b3d91, #1d4ed8);
+    color: #fff;
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(11, 61, 145, 0.25);
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .logo-box { display: flex; align-items: center; gap: 14px; }
+  .logo-icon {
+    width: 52px; height: 52px;
+    background: linear-gradient(145deg, #fff, #e0e7ff);
+    color: #0b3d91;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 900;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    animation: glow 3s ease-in-out infinite;
+  }
+  .logo-text h1 { font-size: 1.5rem; font-weight: 800; }
   .logo-text span { font-size: 0.85rem; opacity: 0.9; }
-  .header-phone { font-size: 1.1rem; direction: ltr; color: #fff; text-decoration: none; font-weight: bold; }
+  .header-phone {
+    font-size: 1.15rem; direction: ltr; color: #fff;
+    text-decoration: none; font-weight: 700;
+    background: rgba(255,255,255,0.15);
+    padding: 8px 18px; border-radius: 30px;
+    transition: all 0.3s;
+  }
+  .header-phone:hover { background: rgba(255,255,255,0.3); transform: scale(1.05); }
 
-  /* بخش اصلی */
-  .hero { padding: 60px 0; text-align: center; background: linear-gradient(180deg, #e9eefb, #f4f6fb); }
-  .hero h2 { font-size: 1.9rem; color: #0b3d91; margin-bottom: 15px; }
-  .hero p { max-width: 700px; margin: 0 auto 25px; color: #4b5563; font-size: 1.05rem; }
-  .btn { display: inline-block; background: #0b3d91; color: #fff; padding: 12px 26px; border-radius: 8px; text-decoration: none; font-weight: bold; }
-  .btn:hover { background: #092f73; }
+  /* هیرو */
+  .hero {
+    padding: 80px 0;
+    text-align: center;
+    background: radial-gradient(circle at top right, #dbeafe, #f0f4ff 60%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(29,78,216,0.12), transparent 70%);
+    top: -100px; left: -100px; border-radius: 50%;
+  }
+  .hero h2 {
+    font-size: 2.2rem; font-weight: 900; color: #0b3d91;
+    margin-bottom: 18px;
+  }
+  .hero p {
+    max-width: 700px; margin: 0 auto 30px;
+    color: #475569; font-size: 1.1rem;
+  }
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #0b3d91, #1d4ed8);
+    color: #fff; padding: 14px 32px; border-radius: 12px;
+    text-decoration: none; font-weight: 700; font-size: 1.05rem;
+    box-shadow: 0 6px 20px rgba(11, 61, 145, 0.35);
+    transition: all 0.3s;
+    animation: pulse 2.5s infinite;
+  }
+  .btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 10px 28px rgba(11, 61, 145, 0.45); }
 
   /* بخش‌ها */
-  .section { padding: 50px 0; }
-  .section h3 { text-align: center; color: #0b3d91; font-size: 1.5rem; margin-bottom: 30px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-  .card { background: #fff; border-radius: 12px; padding: 22px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-  .card h4 { color: #0b3d91; margin-bottom: 10px; font-size: 1.1rem; }
-  .card p { color: #4b5563; font-size: 0.95rem; }
+  .section { padding: 70px 0; }
+  .section h3 {
+    text-align: center; color: #0b3d91;
+    font-size: 1.7rem; font-weight: 800;
+    margin-bottom: 40px;
+    position: relative;
+  }
+  .section h3::after {
+    content: '';
+    display: block; width: 70px; height: 4px;
+    background: linear-gradient(90deg, #0b3d91, #60a5fa);
+    margin: 14px auto 0; border-radius: 4px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px 24px;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    border: 1px solid rgba(11, 61, 145, 0.06);
+    transition: all 0.35s;
+    animation: float 5s ease-in-out infinite;
+  }
+  .card:nth-child(2n) { animation-delay: 0.5s; }
+  .card:nth-child(3n) { animation-delay: 1s; }
+  .card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 14px 36px rgba(11, 61, 145, 0.16);
+    border-color: rgba(11, 61, 145, 0.2);
+  }
+  .card h4 { color: #0b3d91; font-size: 1.15rem; margin-bottom: 10px; font-weight: 800; }
+  .card p { color: #475569; font-size: 0.95rem; }
+
+  /* درباره ما */
+  .about-box {
+    background: linear-gradient(135deg, #fff, #f0f4ff);
+    border-radius: 20px;
+    padding: 40px 30px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+    text-align: center;
+    border: 1px solid rgba(11, 61, 145, 0.08);
+  }
+  .about-box p { color: #475569; max-width: 800px; margin: 0 auto; font-size: 1.05rem; }
 
   /* تماس */
-  .contact-box { background: #0b3d91; color: #fff; text-align: center; padding: 40px 20px; border-radius: 14px; }
-  .contact-box h3 { color: #fff; margin-bottom: 15px; }
-  .contact-box .phone { display: inline-block; background: #fff; color: #0b3d91; padding: 10px 24px; border-radius: 8px; font-size: 1.3rem; font-weight: bold; direction: ltr; text-decoration: none; margin-top: 10px; }
+  .contact-box {
+    background: linear-gradient(135deg, #0b3d91, #1d4ed8, #2563eb);
+    color: #fff; text-align: center;
+    padding: 50px 25px; border-radius: 22px;
+    box-shadow: 0 12px 40px rgba(11, 61, 145, 0.35);
+    position: relative; overflow: hidden;
+  }
+  .contact-box::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at top left, rgba(255,255,255,0.18), transparent 60%);
+  }
+  .contact-box h3 { color: #fff; margin-bottom: 12px; font-size: 1.5rem; position: relative; }
+  .contact-box p { position: relative; opacity: 0.95; }
+  .contact-box .phone {
+    display: inline-block;
+    background: #fff; color: #0b3d91;
+    padding: 12px 28px; border-radius: 12px;
+    font-size: 1.4rem; font-weight: 800;
+    direction: ltr; text-decoration: none;
+    margin-top: 16px; position: relative;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    transition: all 0.3s;
+  }
+  .contact-box .phone:hover { transform: scale(1.06); }
 
   /* فوتر */
-  footer { text-align: center; padding: 20px; color: #6b7280; font-size: 0.9rem; }
+  footer {
+    text-align: center; padding: 25px;
+    color: #64748b; font-size: 0.9rem;
+  }
 </style>
 </head>
 <body>
+
+  <div class="warning-bar">
+    ⚠️ این سایت در حال تکمیل است و ممکن است برخی بخش‌ها ناقص یا دارای مشکل باشند. از شکیبایی شما سپاسگزاریم.
+  </div>
 
   <header>
     <div class="container header-inner">
@@ -59,9 +221,9 @@
 
   <section class="hero">
     <div class="container">
-      <h2>نرم‌افزار حسابداری کیاتک</h2>
-      <p>محصولی از گروه نرم‌افزاری کیان‌افزار شمال؛ ساده، دقیق و متناسب با نیاز کسب‌وکارهای ایرانی.</p>
-      <a href="tel:09113215623" class="btn">تماس برای مشاوره و دریافت دمو</a>
+      <h2 class="animate">نرم‌افزار حسابداری کیاتک</h2>
+      <p class="animate delay-1">محصولی از گروه نرم‌افزاری کیان‌افزار شمال؛ ساده، دقیق و متناسب با نیاز کسب‌وکارهای ایرانی.</p>
+      <a href="tel:09113215623" class="btn animate delay-2">تماس برای مشاوره و دریافت دمو</a>
     </div>
   </section>
 
@@ -69,30 +231,12 @@
     <div class="container">
       <h3>امکانات نرم‌افزار</h3>
       <div class="grid">
-        <div class="card">
-          <h4>حسابداری عمومی</h4>
-          <p>ثبت خودکار اسناد، دفتر کل، دفتر معین، ترازنامه و صورت سود و زیان.</p>
-        </div>
-        <div class="card">
-          <h4>فروش و خرید</h4>
-          <p>مدیریت فاکتورها، برگشت از فروش و خرید، مشتریان و تأمین‌کنندگان.</p>
-        </div>
-        <div class="card">
-          <h4>خزانه‌داری و چک</h4>
-          <p>کنترل چک‌های دریافتی و پرداختی، مدیریت بانک‌ها و صندوق.</p>
-        </div>
-        <div class="card">
-          <h4>حقوق و دستمزد</h4>
-          <p>محاسبه خودکار حقوق، بیمه و مالیات کارکنان.</p>
-        </div>
-        <div class="card">
-          <h4>گزارش‌های مالیاتی</h4>
-          <p>تهیه گزارش‌های آماده برای ارائه به سازمان امور مالیاتی.</p>
-        </div>
-        <div class="card">
-          <h4>مدیریت انبار</h4>
-          <p>کنترل موجودی کالا، ورود و خروج انبار و کاردکس.</p>
-        </div>
+        <div class="card"><h4>حسابداری عمومی</h4><p>ثبت خودکار اسناد، دفتر کل، دفتر معین، ترازنامه و صورت سود و زیان.</p></div>
+        <div class="card"><h4>فروش و خرید</h4><p>مدیریت فاکتورها، برگشت از فروش و خرید، مشتریان و تأمین‌کنندگان.</p></div>
+        <div class="card"><h4>خزانه‌داری و چک</h4><p>کنترل چک‌های دریافتی و پرداختی، مدیریت بانک‌ها و صندوق.</p></div>
+        <div class="card"><h4>حقوق و دستمزد</h4><p>محاسبه خودکار حقوق، بیمه و مالیات کارکنان.</p></div>
+        <div class="card"><h4>گزارش‌های مالیاتی</h4><p>تهیه گزارش‌های آماده برای ارائه به سازمان امور مالیاتی.</p></div>
+        <div class="card"><h4>مدیریت انبار</h4><p>کنترل موجودی کالا، ورود و خروج انبار و کاردکس.</p></div>
       </div>
     </div>
   </section>
@@ -101,18 +245,18 @@
     <div class="container">
       <h3>چرا کیاتک؟</h3>
       <div class="grid">
-        <div class="card">
-          <h4>استفاده آسان</h4>
-          <p>رابط کاربری ساده و فارسی، مناسب برای همه کاربران بدون نیاز به دانش تخصصی.</p>
-        </div>
-        <div class="card">
-          <h4>پشتیبانی واقعی</h4>
-          <p>پاسخ‌گویی تلفنی و راهنمایی مستقیم توسط تیم کیان‌افزار شمال.</p>
-        </div>
-        <div class="card">
-          <h4>به‌روزرسانی مستمر</h4>
-          <p>توسعه مداوم نرم‌افزار مطابق با قوانین جدید مالیاتی و نیاز بازار.</p>
-        </div>
+        <div class="card"><h4>استفاده آسان</h4><p>رابط کاربری ساده و فارسی، مناسب برای همه کاربران بدون نیاز به دانش تخصصی.</p></div>
+        <div class="card"><h4>پشتیبانی واقعی</h4><p>پاسخ‌گویی تلفنی و راهنمایی مستقیم توسط تیم کیان‌افزار شمال.</p></div>
+        <div class="card"><h4>به‌روزرسانی مستمر</h4><p>توسعه مداوم نرم‌افزار مطابق با قوانین جدید مالیاتی و نیاز بازار.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h3>درباره کیان‌افزار شمال</h3>
+      <div class="about-box">
+        <p>گروه نرم‌افزاری کیان‌افزار شمال توسعه‌دهنده نرم‌افزار حسابداری کیاتک است؛ با تمرکز بر سادگی استفاده، دقت محاسبات و پشتیبانی واقعی از کسب‌وکارهای ایرانی.</p>
       </div>
     </div>
   </section>
