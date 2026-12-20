@@ -8,424 +8,383 @@
 <meta property="og:title" content="KiA TECH | نرم‌افزار حسابداری کیاتک">
 <meta property="og:description" content="راهکار یکپارچه حسابداری، فروش، انبار و مدیریت مالی.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
 <title>KiA TECH | نرم‌افزار حسابداری کیاتک</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/logo.webp" type="image/webp">
+<link rel="preload" href="assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
+
+<script>document.documentElement.classList.add('js');</script>
 
 <style>
+/* ============ FONT (محلی؛ بدون نیاز به گوگل) ============ */
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('assets/fonts/Vazirmatn-Variable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ============ BASE ============ */
 :root {
     --navy: #091426;
     --navy2: #101f36;
     --navy3: #172b49;
     --gold: #c6a45c;
+    --gold-dark: #9a7633;
     --gold-light: #e6d09b;
-    --silver: #d7dce5;
-    --white: #ffffff;
     --text: #263449;
-    --muted: #718096;
+    --muted: #5b6b82;
     --light: #f5f7fa;
-    --border: #e8edf3;
+    --border: #e6ebf2;
     --radius: 18px;
-    --shadow: 0 12px 35px rgba(13,31,54,.08);
+    --shadow: 0 14px 40px rgba(13,31,54,.10);
+    --ease: cubic-bezier(.2,.7,.2,1);
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 85px;
+    scroll-padding-top: 90px;
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
     font-family: 'Vazirmatn', Tahoma, sans-serif;
-    background: var(--white);
+    background: #fff;
     color: var(--text);
+    font-size: 15px;
     line-height: 1.9;
     overflow-x: hidden;
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+picture { display: block; }
+button, input, textarea { font-family: inherit; }
+button { cursor: pointer; }
+
+:focus-visible {
+    outline: 3px solid rgba(198,164,92,.75);
+    outline-offset: 3px;
+    border-radius: 6px;
 }
 
-button, input, textarea {
-    font-family: inherit;
+.container { width: min(1160px, 92%); margin: auto; }
+.gold { color: var(--gold-dark); }
+
+.ico {
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: 0 0 auto;
 }
 
-.container {
-    width: min(1160px, 92%);
-    margin: auto;
+.skip-link {
+    position: fixed;
+    top: -60px;
+    right: 12px;
+    z-index: 3000;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: top .2s;
 }
+.skip-link:focus { top: 12px; }
 
-.gold {
-    color: var(--gold);
-}
-
-/* HEADER */
-
+/* ============ HEADER ============ */
 header {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: rgba(9,20,38,.96);
-    backdrop-filter: blur(15px);
+    background: rgba(9,20,38,.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid rgba(255,255,255,.08);
+    transition: background .3s, box-shadow .3s;
+}
+header.scrolled {
+    background: rgba(9,20,38,.98);
+    box-shadow: 0 8px 30px rgba(0,0,0,.25);
 }
 
 .header-inner {
-    min-height: 82px;
+    min-height: 80px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
+    transition: min-height .3s;
 }
+header.scrolled .header-inner { min-height: 68px; }
 
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo img { width: 54px; height: 54px; object-fit: contain; border-radius: 10px; }
+.logo-text { color: #fff; line-height: 1.4; }
+.logo-text strong { display: block; font-size: 22px; letter-spacing: 1px; font-weight: 800; }
+.logo-text small { color: var(--gold-light); font-size: 11px; }
 
-.logo img {
-    width: 58px;
-    height: 58px;
-    object-fit: contain;
-    border-radius: 10px;
-}
-
-.logo-text {
-    color: white;
-    line-height: 1.4;
-}
-
-.logo-text strong {
-    display: block;
-    font-size: 23px;
-    letter-spacing: 1px;
-}
-
-.logo-text small {
-    color: var(--gold-light);
-    font-size: 11px;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 27px;
-}
-
+nav { display: flex; align-items: center; gap: 6px; }
 nav a {
-    color: #dce3ed;
-    font-size: 13px;
-    transition: .3s;
+    position: relative;
+    color: #d6deea;
+    font-size: 13.5px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: color .25s, background .25s;
+}
+nav a:hover { color: var(--gold-light); background: rgba(255,255,255,.05); }
+nav a.active { color: var(--gold-light); }
+nav a.active::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    left: 12px;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--gold);
 }
 
-nav a:hover {
-    color: var(--gold-light);
-}
+.header-action { display: flex; align-items: center; gap: 12px; }
 
-.header-action {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
+.phone-number,
 .phone-link {
-    color: white;
-    direction: ltr;
-    font-size: 14px;
-    font-weight: 700;
+    direction: ltr !important;
+    unicode-bidi: isolate !important;
+    display: inline-block;
+    text-align: left;
+}
+.phone-link { color: #fff; font-size: 14px; font-weight: 700; }
+
+.header-call {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.2);
+    color: var(--gold-light);
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
 }
 
 .menu-btn {
     display: none;
     background: transparent;
     border: 1px solid rgba(255,255,255,.2);
-    color: white;
-    font-size: 25px;
+    color: #fff;
+    font-size: 22px;
     width: 42px;
     height: 42px;
     border-radius: 10px;
-    cursor: pointer;
+    align-items: center;
+    justify-content: center;
 }
 
-/* BUTTONS */
-
+/* ============ BUTTONS ============ */
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 9px;
     padding: 12px 24px;
-    border-radius: 10px;
+    border-radius: 11px;
     font-size: 14px;
     font-weight: 700;
-    transition: .3s;
-    cursor: pointer;
     border: none;
+    transition: transform .3s var(--ease), box-shadow .3s, border-color .3s, color .3s, background .3s;
 }
+.btn .ico { font-size: 17px; }
 
 .btn-gold {
     color: var(--navy);
-    background: linear-gradient(135deg,#e6d09b,#bd984b);
-    box-shadow: 0 7px 22px rgba(198,164,92,.2);
+    background: linear-gradient(135deg, #ecd9a6, #bd984b);
+    box-shadow: 0 7px 22px rgba(198,164,92,.22);
 }
-
-.btn-gold:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 28px rgba(198,164,92,.35);
-}
+.btn-gold:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(198,164,92,.38); }
+.btn-gold:disabled { opacity: .65; cursor: wait; transform: none; }
 
 .btn-outline {
-    color: white;
+    color: #fff;
     border: 1px solid rgba(255,255,255,.4);
     background: transparent;
 }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
 
-.btn-outline:hover {
-    border-color: var(--gold);
-    color: var(--gold-light);
+.btn-ghost {
+    color: var(--navy);
+    background: #fff;
+    border: 1px solid var(--border);
 }
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold-dark); transform: translateY(-2px); }
 
-/* HERO */
+.btn-sm { padding: 8px 16px; font-size: 13px; border-radius: 9px; }
 
+/* ============ HERO ============ */
 .hero {
     position: relative;
     overflow: hidden;
     background:
-        radial-gradient(ellipse at 80% 20%,rgba(39,77,122,.35),transparent 40%),
-        linear-gradient(135deg,#081426,#101f36 60%,#152944);
-    color: white;
-    padding: 95px 0 110px;
+        radial-gradient(ellipse at 82% 15%, rgba(39,77,122,.42), transparent 45%),
+        radial-gradient(ellipse at 10% 90%, rgba(198,164,92,.08), transparent 40%),
+        linear-gradient(135deg, #081426, #101f36 60%, #152944);
+    color: #fff;
+    padding: 90px 0 120px;
 }
-
-.hero::before {
-    content: "";
-    position: absolute;
-    width: 500px;
-    height: 500px;
-    border: 1px solid rgba(198,164,92,.12);
-    border-radius: 50%;
-    top: -280px;
-    right: -120px;
-}
-
+.hero::before,
 .hero::after {
     content: "";
     position: absolute;
-    width: 350px;
-    height: 350px;
-    border: 1px solid rgba(198,164,92,.1);
     border-radius: 50%;
-    bottom: -240px;
-    left: -100px;
+    border: 1px solid rgba(198,164,92,.13);
+    pointer-events: none;
 }
+.hero::before { width: 520px; height: 520px; top: -290px; right: -130px; }
+.hero::after { width: 360px; height: 360px; bottom: -250px; left: -110px; }
 
 .hero-inner {
     position: relative;
     z-index: 2;
     display: grid;
-    grid-template-columns: 1.05fr .95fr;
+    grid-template-columns: 1fr 1.05fr;
     align-items: center;
-    gap: 55px;
+    gap: 50px;
 }
 
 .hero-tag {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     color: var(--gold-light);
     background: rgba(198,164,92,.12);
     border: 1px solid rgba(198,164,92,.3);
-    padding: 6px 15px;
+    padding: 5px 15px;
     border-radius: 30px;
-    font-size: 12px;
+    font-size: 12.5px;
     margin-bottom: 22px;
 }
 
 .hero h1 {
-    font-size: clamp(30px,4vw,48px);
+    font-size: clamp(30px, 4vw, 46px);
     font-weight: 900;
-    line-height: 1.7;
+    line-height: 1.65;
     margin-bottom: 16px;
 }
-
-.hero h1 span {
-    color: var(--gold-light);
-}
+.hero h1 span { color: var(--gold-light); }
 
 .hero-description {
-    max-width: 550px;
-    color: #c2ccda;
-    font-size: 15px;
+    max-width: 540px;
+    color: #c4cedc;
+    font-size: 15.5px;
     margin-bottom: 30px;
 }
 
-.hero-buttons {
-    display: flex;
-    gap: 13px;
-    flex-wrap: wrap;
-}
+.hero-buttons { display: flex; gap: 13px; flex-wrap: wrap; }
 
-.hero-note {
-    margin-top: 27px;
-    color: #a7b5c8;
-    font-size: 12px;
-}
+.hero-note { margin-top: 26px; color: #a7b5c8; font-size: 12.5px; }
 
-.hero-visual {
-    position: relative;
-    padding: 15px;
-}
+.hero-visual { position: relative; padding: 10px 10px 26px; }
 
-.dashboard {
-    background: #111f33;
-    border: 1px solid rgba(255,255,255,.15);
-    border-radius: 17px;
-    padding: 14px;
-    box-shadow: 0 30px 80px rgba(0,0,0,.4);
-    transform: perspective(1000px) rotateY(-5deg);
+.window {
+    background: #0f1d31;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 35px 90px rgba(0,0,0,.5);
+    transform: perspective(1400px) rotateY(-4deg) rotateX(1deg);
+    transition: transform .6s var(--ease);
 }
+.window:hover { transform: perspective(1400px) rotateY(0) rotateX(0); }
 
-.dashboard-top {
+.window-bar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    color: #d9e2ef;
+    gap: 12px;
+    padding: 10px 14px;
+    background: #152944;
+    color: #b9c6d8;
     font-size: 12px;
-    padding: 8px 5px 16px;
 }
+.window-dots { display: flex; gap: 6px; }
+.window-dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.22); }
+.window-dots i:first-child { background: var(--gold); }
 
-.dashboard-dots {
-    display: flex;
-    gap: 5px;
+.window img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1600 / 859;
+    object-fit: cover;
+    object-position: top;
 }
-
-.dashboard-dots i {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--gold);
-}
-
-.dashboard-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-}
-
-.dash-card {
-    background: #1c304c;
-    border: 1px solid rgba(255,255,255,.06);
-    border-radius: 10px;
-    padding: 16px 12px;
-    min-height: 105px;
-}
-
-.dash-card small {
-    color: #aab8ca;
-    font-size: 11px;
-}
-
-.dash-card strong {
-    display: block;
-    color: white;
-    font-size: 19px;
-    margin-top: 7px;
-}
-
-.dash-card span {
-    color: #80d5a5;
-    font-size: 10px;
-}
-
-.chart-card {
-    grid-column: span 2;
-    min-height: 165px;
-}
-
-.chart {
-    height: 95px;
-    display: flex;
-    align-items: end;
-    justify-content: space-around;
-    gap: 10px;
-    padding-top: 10px;
-}
-
-.chart i {
-    display: block;
-    width: 9%;
-    border-radius: 5px 5px 0 0;
-    background: linear-gradient(to top,#9b7840,#e6d09b);
-    opacity: .9;
-}
-
-.chart i:nth-child(1){height:35%}
-.chart i:nth-child(2){height:60%}
-.chart i:nth-child(3){height:45%}
-.chart i:nth-child(4){height:80%}
-.chart i:nth-child(5){height:58%}
-.chart i:nth-child(6){height:95%}
-.chart i:nth-child(7){height:72%}
-.chart i:nth-child(8){height:100%}
 
 .floating-label {
     position: absolute;
-    bottom: -10px;
-    right: -5px;
-    background: white;
+    bottom: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
     color: var(--navy);
-    padding: 12px 18px;
+    padding: 11px 18px;
     border-radius: 12px;
     box-shadow: var(--shadow);
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 800;
 }
+.floating-label .ico { color: var(--gold-dark); font-size: 18px; }
 
-/* SECTIONS */
+/* ============ TRUST STRIP ============ */
+.strip { position: relative; z-index: 3; margin-top: -48px; background: linear-gradient(to bottom, transparent 48px, var(--light) 48px); }
 
-section {
-    scroll-margin-top: 85px;
+.strip-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
 }
 
-.section {
-    padding: 85px 0;
+.strip-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 20px 22px;
+    border-left: 1px solid var(--border);
 }
+.strip-item:last-child { border-left: none; }
 
-.section-light {
-    background: var(--light);
+.strip-item .ico {
+    width: 42px;
+    height: 42px;
+    padding: 10px;
+    background: #f6f0e1;
+    color: var(--gold-dark);
+    border-radius: 12px;
 }
+.strip-item strong { display: block; color: var(--navy); font-size: 14px; line-height: 1.6; }
+.strip-item span { color: var(--muted); font-size: 12px; line-height: 1.6; display: block; }
 
-.section-heading {
-    text-align: center;
-    margin-bottom: 45px;
-}
+/* ============ SECTIONS ============ */
+section { scroll-margin-top: 85px; }
+.section { padding: 90px 0; }
+.section-light { background: var(--light); }
 
-.section-heading span {
-    color: #aa8542;
-    font-size: 12px;
-    font-weight: 800;
-}
-
-.section-heading h2 {
-    color: var(--navy);
-    font-size: 29px;
-    font-weight: 900;
-    margin: 8px 0;
-}
-
-.section-heading p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
+.section-heading { text-align: center; margin-bottom: 48px; }
+.section-heading span { color: var(--gold-dark); font-size: 12.5px; font-weight: 800; }
+.section-heading h2 { color: var(--navy); font-size: 30px; font-weight: 900; margin: 8px 0; line-height: 1.6; }
+.section-heading p { color: var(--muted); font-size: 14.5px; }
 .section-heading::after {
     content: "";
     display: block;
@@ -433,88 +392,168 @@ section {
     height: 3px;
     border-radius: 5px;
     background: var(--gold);
-    margin: 15px auto 0;
+    margin: 16px auto 0;
 }
 
-/* FEATURES */
-
-.features-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 20px;
-}
+/* ============ FEATURES ============ */
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 
 .feature-card {
-    background: white;
-    padding: 27px 24px;
+    background: #fff;
+    padding: 28px 25px;
     border-radius: var(--radius);
     border: 1px solid var(--border);
-    transition: .35s;
-    box-shadow: 0 5px 20px rgba(15,35,60,.025);
+    transition: transform .35s var(--ease), box-shadow .35s, border-color .35s;
 }
-
 .feature-card:hover {
     transform: translateY(-7px);
     box-shadow: var(--shadow);
-    border-color: rgba(198,164,92,.5);
+    border-color: rgba(198,164,92,.55);
 }
 
 .feature-icon {
-    width: 53px;
-    height: 53px;
+    width: 54px;
+    height: 54px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #f5f0e5;
-    color: #987638;
-    font-size: 25px;
-    border-radius: 14px;
-    margin-bottom: 17px;
+    background: #f6f0e1;
+    color: var(--gold-dark);
+    font-size: 26px;
+    border-radius: 15px;
+    margin-bottom: 18px;
+    transition: background .35s, color .35s;
+}
+.feature-card:hover .feature-icon { background: var(--navy); color: var(--gold-light); }
+
+.feature-card h3 { color: var(--navy); font-size: 17px; margin-bottom: 8px; }
+.feature-card p { color: var(--muted); font-size: 13.5px; line-height: 2; }
+
+/* ============ GALLERY / SHOWCASE ============ */
+.showcase { max-width: 980px; margin: auto; }
+
+.viewer {
+    position: relative;
+    background: #0f1d31;
+    border-radius: 18px;
+    padding: 10px;
+    box-shadow: var(--shadow);
 }
 
-.feature-card h3 {
-    color: var(--navy);
-    font-size: 17px;
-    margin-bottom: 9px;
+.viewer-stage {
+    display: block;
+    width: 100%;
+    background: none;
+    border: none;
+    border-radius: 11px;
+    overflow: hidden;
+    cursor: zoom-in;
 }
-
-.feature-card p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 2;
+.viewer-stage img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1600 / 859;
+    object-fit: cover;
+    object-position: top;
+    transition: opacity .25s;
 }
+.viewer-stage img.fade { opacity: .15; }
 
-/* ABOUT */
-
-.about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 55px;
+.viewer-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.25);
+    background: rgba(9,20,38,.75);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    font-size: 22px;
+    display: flex;
     align-items: center;
+    justify-content: center;
+    transition: background .25s, border-color .25s;
+}
+.viewer-nav:hover { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+.viewer-nav.prev { right: 22px; }
+.viewer-nav.next { left: 22px; }
+
+.viewer-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 8px 4px;
+    color: #fff;
+}
+.viewer-meta strong { font-size: 15.5px; }
+.viewer-meta span { color: var(--gold-light); font-size: 13px; }
+
+.thumbs {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 4px 4px 12px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
 }
 
-.about-content h2 {
+.thumb {
+    flex: 0 0 150px;
+    scroll-snap-align: start;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    text-align: center;
+    transition: border-color .25s, transform .25s var(--ease), box-shadow .25s;
+}
+.thumb:hover { transform: translateY(-3px); }
+.thumb[aria-selected="true"] { border-color: var(--gold); box-shadow: 0 6px 18px rgba(198,164,92,.3); }
+.thumb img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1600 / 859;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 8px;
+}
+.thumb span {
+    display: block;
     color: var(--navy);
-    font-size: 30px;
-    margin: 8px 0 20px;
-    font-weight: 900;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.6;
+    padding: 5px 2px 2px;
 }
 
-.about-content p {
-    color: var(--muted);
-    font-size: 14px;
-    margin-bottom: 15px;
-}
+/* ============ ABOUT ============ */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
 
-.about-label {
-    color: #aa8542;
-    font-size: 13px;
-    font-weight: 800;
+.about-label { color: var(--gold-dark); font-size: 13px; font-weight: 800; }
+.about-content h2 { color: var(--navy); font-size: 30px; margin: 8px 0 20px; font-weight: 900; line-height: 1.6; }
+.about-content p { color: var(--muted); font-size: 14.5px; margin-bottom: 14px; }
+
+.pill-list { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 26px; }
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--navy);
+    padding: 5px 14px;
+    border-radius: 30px;
+    font-size: 12.5px;
+    font-weight: 700;
 }
+.pill .ico { color: var(--gold-dark); font-size: 15px; }
 
 .about-visual {
-    background: linear-gradient(145deg,#0b192e,#203b5e);
-    min-height: 330px;
+    background: linear-gradient(145deg, #0b192e, #203b5e);
+    min-height: 340px;
     border-radius: 22px;
     display: flex;
     align-items: center;
@@ -523,7 +562,6 @@ section {
     overflow: hidden;
     padding: 30px;
 }
-
 .about-visual::before,
 .about-visual::after {
     content: "";
@@ -531,278 +569,270 @@ section {
     border: 1px solid rgba(198,164,92,.3);
     border-radius: 50%;
 }
+.about-visual::before { width: 310px; height: 310px; }
+.about-visual::after { width: 245px; height: 245px; }
 
-.about-visual::before {
-    width: 300px;
-    height: 300px;
+.about-logo { position: relative; z-index: 1; color: #fff; text-align: center; }
+.about-logo img { width: 130px; height: 130px; object-fit: contain; margin: 0 auto 6px; }
+.about-logo strong { display: block; font-size: 27px; color: var(--gold-light); line-height: 1.5; }
+.about-logo span { font-size: 12px; letter-spacing: 3px; color: #b9c6d8; }
+
+/* ============ WHY ============ */
+.why-section { background: var(--navy); color: #fff; position: relative; overflow: hidden; }
+.why-section::before {
+    content: "";
+    position: absolute;
+    width: 460px;
+    height: 460px;
+    border-radius: 50%;
+    border: 1px solid rgba(198,164,92,.12);
+    top: -230px;
+    left: -140px;
 }
+.why-section .section-heading h2 { color: #fff; }
+.why-section .section-heading p { color: #aebdd0; }
+.why-section .section-heading span { color: var(--gold-light); }
 
-.about-visual::after {
-    width: 240px;
-    height: 240px;
-}
-
-.about-logo {
-    position: relative;
-    z-index: 1;
-    color: white;
-    text-align: center;
-}
-
-.about-logo img {
-    width: 135px;
-    height: 135px;
-    object-fit: contain;
-}
-
-.about-logo strong {
-    display: block;
-    font-size: 27px;
-    color: var(--gold-light);
-}
-
-/* GALLERY */
-
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 24px;
-}
-
-.gallery-item {
-    position: relative;
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 10px;
-    cursor: pointer;
-    overflow: hidden;
-    transition: .3s;
-}
-
-.gallery-item:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow);
-}
-
-.gallery-item img {
-    width: 100%;
-    height: 270px;
-    object-fit: cover;
-    border-radius: 11px;
-    display: block;
-}
-
-.gallery-caption {
-    padding: 13px 10px 6px;
-    color: var(--navy);
-    font-weight: 700;
-    font-size: 14px;
-}
-
-/* WHY */
-
-.why-section {
-    background: var(--navy);
-    color: white;
-}
-
-.why-section .section-heading h2 {
-    color: white;
-}
-
-.why-section .section-heading p {
-    color: #aebdd0;
-}
-
-.why-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 20px;
-}
+.why-grid { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 
 .why-card {
     background: rgba(255,255,255,.045);
     border: 1px solid rgba(255,255,255,.09);
-    padding: 25px;
-    border-radius: 15px;
-    transition: .3s;
+    padding: 28px 25px;
+    border-radius: 16px;
+    transition: background .3s, border-color .3s, transform .3s var(--ease);
 }
+.why-card:hover { background: rgba(255,255,255,.09); border-color: rgba(198,164,92,.5); transform: translateY(-5px); }
+.why-card .icon { color: var(--gold-light); font-size: 30px; }
+.why-card h3 { color: #fff; font-size: 17px; margin: 12px 0 8px; }
+.why-card p { color: #b3c0d2; font-size: 13.5px; }
 
-.why-card:hover {
-    background: rgba(255,255,255,.09);
-    border-color: rgba(198,164,92,.5);
-}
+/* ============ STEPS ============ */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: step; }
 
-.why-card .icon {
-    color: var(--gold-light);
-    font-size: 28px;
-}
-
-.why-card h3 {
-    color: white;
-    font-size: 16px;
-    margin: 10px 0;
-}
-
-.why-card p {
-    color: #afbdd0;
-    font-size: 13px;
-}
-
-/* CONTACT */
-
-.contact-section {
-    padding: 85px 0;
+.step {
+    position: relative;
+    text-align: center;
+    padding: 30px 20px 26px;
     background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    counter-increment: step;
 }
+.step::before {
+    content: counter(step, persian);
+    position: absolute;
+    top: -17px;
+    right: 50%;
+    transform: translateX(50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ecd9a6, #bd984b);
+    color: var(--navy);
+    font-weight: 900;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(198,164,92,.35);
+}
+.step .ico { font-size: 30px; color: var(--navy); margin: 4px auto 10px; }
+.step h3 { color: var(--navy); font-size: 16px; margin-bottom: 6px; }
+.step p { color: var(--muted); font-size: 13px; line-height: 1.95; }
+
+/* ============ RESOURCES ============ */
+.resources-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+.res-card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px 22px 22px;
+    transition: transform .35s var(--ease), box-shadow .35s, border-color .35s;
+}
+.res-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: rgba(198,164,92,.5); }
+
+.res-card .res-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f6f0e1;
+    color: var(--gold-dark);
+    font-size: 24px;
+    border-radius: 14px;
+    margin-bottom: 15px;
+}
+.res-card h3 { color: var(--navy); font-size: 16px; margin-bottom: 6px; }
+.res-card p { color: var(--muted); font-size: 13px; line-height: 1.95; flex: 1; margin-bottom: 16px; }
+
+.res-status {
+    align-self: flex-start;
+    font-size: 11.5px;
+    font-weight: 700;
+    border-radius: 20px;
+    padding: 1px 11px;
+    margin-bottom: 10px;
+}
+.res-status.soon { color: #8a672d; background: #f6eedc; }
+.res-status.open { color: #1c7a4a; background: #e3f5ec; }
+
+/* ============ FAQ ============ */
+.faq-list { max-width: 820px; margin: auto; display: grid; gap: 12px; }
+
+.faq-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: border-color .3s, box-shadow .3s;
+}
+.faq-item[open] { border-color: rgba(198,164,92,.6); box-shadow: var(--shadow); }
+
+.faq-item summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 17px 22px;
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary .ico { color: var(--gold-dark); font-size: 18px; transition: transform .3s var(--ease); }
+.faq-item[open] summary .ico { transform: rotate(45deg); }
+.faq-item p { padding: 0 22px 20px; color: var(--muted); font-size: 14px; }
+
+/* ============ CONTACT ============ */
+.contact-section { padding: 90px 0; background: var(--light); }
 
 .contact-box {
-    background: linear-gradient(120deg,#10213b,#091426);
-    border-radius: 23px;
-    padding: 50px 35px;
-    color: white;
+    background: linear-gradient(120deg, #10213b, #091426);
+    border-radius: 24px;
+    padding: 52px 35px;
+    color: #fff;
     text-align: center;
     position: relative;
     overflow: hidden;
 }
-
 .contact-box::before {
     content: "";
     position: absolute;
-    width: 300px;
-    height: 300px;
+    width: 320px;
+    height: 320px;
     border: 1px solid rgba(198,164,92,.2);
     border-radius: 50%;
-    top: -200px;
+    top: -210px;
     right: -50px;
 }
+.contact-box h2 { position: relative; font-size: 27px; margin-bottom: 10px; line-height: 1.7; }
+.contact-box p { position: relative; color: #c1ccda; font-size: 14.5px; margin-bottom: 26px; }
 
-.contact-box h2 {
-    font-size: 27px;
-    margin-bottom: 10px;
-    position: relative;
-}
+.contact-buttons { position: relative; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
 
-.contact-box p {
-    color: #c1ccda;
-    font-size: 14px;
-    margin-bottom: 25px;
-    position: relative;
-}
-
-.contact-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    position: relative;
-}
-
-/* FORM */
-
-.form-box {
-    background: white;
-    padding: 30px;
-    border-radius: 18px;
-    max-width: 700px;
-    margin: 35px auto 0;
-    box-shadow: var(--shadow);
-}
-
-.form-box h3 {
-    color: var(--navy);
-    font-size: 19px;
-    margin-bottom: 20px;
-}
-
-.form-grid {
+.contact-details {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 850px;
+    margin: 28px auto 0;
 }
-
-.form-group {
+.contact-detail {
     display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.form-group.full {
-    grid-column: 1 / -1;
-}
-
-.form-group label {
-    font-size: 13px;
-    font-weight: 700;
+    align-items: flex-start;
+    gap: 14px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
     color: var(--text);
+    font-size: 13.5px;
+    transition: border-color .3s, transform .3s var(--ease);
 }
+.contact-detail:hover { border-color: rgba(198,164,92,.6); transform: translateY(-3px); }
+.contact-detail > .ico {
+    width: 40px;
+    height: 40px;
+    padding: 10px;
+    background: #f6f0e1;
+    color: var(--gold-dark);
+    border-radius: 11px;
+}
+.contact-detail strong { display: block; color: var(--navy); margin-bottom: 1px; }
+.contact-detail a { color: var(--gold-dark); overflow-wrap: anywhere; }
+.contact-detail a:hover { text-decoration: underline; }
+
+/* ============ FORM ============ */
+.form-box {
+    background: #fff;
+    padding: 32px;
+    border-radius: 20px;
+    max-width: 720px;
+    margin: 36px auto 0;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+.form-box h3 { color: var(--navy); font-size: 20px; margin-bottom: 4px; }
+.form-box > p { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label { font-size: 13px; font-weight: 700; color: var(--text); }
+.form-group label em { color: #c0392b; font-style: normal; margin-right: 3px; }
 
 .form-group input,
 .form-group textarea {
-    border: 1px solid var(--border);
+    border: 1px solid #dbe2ec;
     background: #fafbfd;
-    border-radius: 9px;
-    padding: 12px;
-    outline: none;
-    font-size: 13px;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 14px;
     width: 100%;
-    transition: .3s;
+    color: var(--text);
+    transition: border-color .25s, box-shadow .25s, background .25s;
 }
-
 .form-group input:focus,
 .form-group textarea:focus {
+    outline: none;
+    background: #fff;
     border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgba(198,164,92,.12);
+    box-shadow: 0 0 0 4px rgba(198,164,92,.14);
 }
+.form-group textarea { min-height: 105px; resize: vertical; }
+.form-group input[type="tel"] { direction: ltr; text-align: right; }
 
-.form-group textarea {
-    min-height: 95px;
-    resize: vertical;
+.hp { position: absolute !important; right: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.form-status {
+    display: none;
+    grid-column: 1 / -1;
+    padding: 13px 16px;
+    border-radius: 11px;
+    font-size: 13.5px;
+    font-weight: 600;
 }
+.form-status.show { display: block; }
+.form-status.success { background: #e3f5ec; color: #17653d; border: 1px solid #b8e3cc; }
+.form-status.error { background: #fdeceb; color: #a02b20; border: 1px solid #f4c4bf; }
 
-/* FOOTER */
+/* ============ FOOTER ============ */
+footer { background: #060f1d; color: #aebbd0; padding: 50px 0 20px; }
 
-footer {
-    background: #060f1d;
-    color: #aebbd0;
-    padding: 45px 0 20px;
-}
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; padding-bottom: 32px; }
 
-.footer-grid {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr 1fr;
-    gap: 35px;
-    padding-bottom: 30px;
-}
+.footer-brand .logo { margin-bottom: 14px; }
+.footer-brand p { font-size: 13px; max-width: 360px; }
 
-.footer-brand strong {
-    color: white;
-    font-size: 24px;
-}
-
-.footer-brand p {
-    font-size: 13px;
-    margin-top: 12px;
-    max-width: 340px;
-}
-
-.footer-column h3 {
-    color: var(--gold-light);
-    font-size: 15px;
-    margin-bottom: 14px;
-}
-
-.footer-column a {
-    display: block;
-    font-size: 13px;
-    margin-bottom: 8px;
-    transition: .3s;
-}
-
-.footer-column a:hover {
-    color: var(--gold-light);
-}
+.footer-column h3 { color: var(--gold-light); font-size: 15px; margin-bottom: 14px; }
+.footer-column a { display: block; font-size: 13px; margin-bottom: 8px; transition: color .25s, padding .25s; }
+.footer-column a:hover { color: var(--gold-light); padding-right: 4px; }
 
 .footer-bottom {
     border-top: 1px solid rgba(255,255,255,.1);
@@ -811,333 +841,272 @@ footer {
     font-size: 12px;
 }
 
-
-/* PHONE NUMBER DIRECTION FIX */
-.phone-number,
-.phone-link {
-    direction: ltr !important;
-    unicode-bidi: isolate !important;
-    display: inline-block;
-    text-align: left;
-}
-
-/* WHATSAPP */
-
+/* ============ FLOATING BUTTONS ============ */
 .whatsapp {
     position: fixed;
     left: 22px;
     bottom: 22px;
-    width: 55px;
-    height: 55px;
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
     background: #20b968;
-    color: white;
+    color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 25px;
+    font-size: 28px;
     z-index: 900;
-    box-shadow: 0 7px 25px rgba(32,185,104,.3);
-    transition: .3s;
+    box-shadow: 0 8px 26px rgba(32,185,104,.38);
+    transition: transform .3s var(--ease);
+}
+.whatsapp:hover { transform: scale(1.1); }
+.whatsapp::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(32,185,104,.5);
+    animation: pulse 2.6s infinite;
+}
+@keyframes pulse {
+    0%   { transform: scale(1);   opacity: .9; }
+    100% { transform: scale(1.7); opacity: 0; }
 }
 
-.whatsapp:hover {
-    transform: scale(1.1);
+.to-top {
+    position: fixed;
+    left: 29px;
+    bottom: 92px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(9,20,38,.15);
+    background: #fff;
+    color: var(--navy);
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow);
+    z-index: 900;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity .3s, transform .3s, visibility .3s;
 }
+.to-top.show { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { background: var(--navy); color: var(--gold-light); }
 
-/* LIGHTBOX */
-
+/* ============ LIGHTBOX ============ */
 .lightbox {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,.9);
     z-index: 2000;
+    background: rgba(4,9,18,.94);
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 25px;
+    padding: 60px 20px 70px;
 }
+.lightbox.active { display: flex; }
 
-.lightbox.active {
-    display: flex;
-}
+.lightbox figure { max-width: min(1500px, 100%); margin: 0; text-align: center; }
+.lightbox img { max-height: calc(100vh - 150px); width: auto; margin: auto; border-radius: 12px; box-shadow: 0 25px 80px rgba(0,0,0,.6); }
+.lightbox figcaption { color: #fff; margin-top: 14px; font-size: 14.5px; font-weight: 700; }
+.lightbox figcaption span { color: var(--gold-light); font-weight: 400; margin-right: 10px; font-size: 13px; }
 
-.lightbox img {
-    max-width: 95%;
-    max-height: 90vh;
-    border-radius: 12px;
-}
-
-.lightbox-close {
+.lb-btn {
     position: absolute;
-    top: 20px;
-    left: 25px;
-    color: white;
-    font-size: 35px;
-    background: none;
-    border: none;
-    cursor: pointer;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.25);
+    background: rgba(255,255,255,.08);
+    color: #fff;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .25s, color .25s;
+}
+.lb-btn:hover { background: var(--gold); color: var(--navy); }
+.lb-close { top: 18px; left: 22px; }
+.lb-prev { right: 22px; top: 50%; transform: translateY(-50%); }
+.lb-next { left: 22px; top: 50%; transform: translateY(-50%); }
+
+/* ============ ANIMATION ============ */
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s var(--ease); }
+.js .reveal.visible { opacity: 1; transform: none; }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1000px) {
+    .resources-grid { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: repeat(2, 1fr); row-gap: 34px; }
+    .strip-grid { grid-template-columns: repeat(2, 1fr); }
+    .strip-item:nth-child(2) { border-left: none; }
+    .strip-item:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
 }
 
-/* ANIMATION */
-
-.reveal {
-    opacity: 0;
-    transform: translateY(25px);
-    transition: opacity .7s ease, transform .7s ease;
+@media (max-width: 900px) {
+    nav { gap: 2px; }
+    nav a { padding: 6px 8px; font-size: 12.5px; }
+    .phone-link { display: none; }
+    .hero-inner { gap: 30px; }
+    .features-grid, .why-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
+@media (max-width: 760px) {
+    .header-inner { min-height: 72px; }
+    header.scrolled .header-inner { min-height: 64px; }
+    .logo img { width: 46px; height: 46px; }
+    .logo-text strong { font-size: 19px; }
 
-/* RESPONSIVE */
-
-@media(max-width:900px) {
-    nav {
-        gap: 15px;
-    }
-
-    .hero-inner {
-        gap: 25px;
-    }
-
-    .features-grid,
-    .why-grid {
-        grid-template-columns: repeat(2,1fr);
-    }
-}
-
-@media(max-width:700px) {
-    .header-inner {
-        min-height: 72px;
-    }
-
-    .logo img {
-        width: 48px;
-        height: 48px;
-    }
-
-    .logo-text strong {
-        font-size: 19px;
-    }
-
-    .menu-btn {
-        display: block;
-    }
+    .menu-btn, .header-call { display: flex; }
+    .header-action .btn { display: none; }
 
     nav {
         display: none;
         position: absolute;
-        top: 72px;
+        top: 100%;
         right: 0;
         left: 0;
         background: #0c192c;
-        padding: 18px 5%;
+        padding: 12px 5% 18px;
         flex-direction: column;
         align-items: stretch;
         gap: 0;
         border-top: 1px solid rgba(255,255,255,.1);
+        box-shadow: 0 20px 40px rgba(0,0,0,.35);
     }
+    nav.open { display: flex; }
+    nav a { padding: 13px 4px; font-size: 14.5px; border-bottom: 1px solid rgba(255,255,255,.07); border-radius: 0; }
+    nav a.active::after { display: none; }
 
-    nav.open {
-        display: flex;
-    }
+    .hero { padding: 60px 0 100px; }
+    .hero-inner, .about-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 31px; }
+    .hero-visual { margin-top: 10px; padding: 6px 6px 24px; }
+    .window { transform: none; }
+    .floating-label { right: 6px; font-size: 11.5px; padding: 9px 14px; }
 
-    nav a {
-        padding: 11px 0;
-        border-bottom: 1px solid rgba(255,255,255,.07);
-    }
+    .section, .contact-section { padding: 66px 0; }
+    .section-heading h2 { font-size: 24px; }
+    .about-content h2 { font-size: 25px; }
 
-    .phone-link {
-        display: none;
-    }
+    .features-grid, .why-grid { gap: 13px; }
+    .feature-card { padding: 20px 16px; }
+    .feature-card h3 { font-size: 15px; }
+    .feature-card p { font-size: 12.5px; }
 
-    .header-action .btn {
-        display: none;
-    }
+    .viewer { padding: 6px; border-radius: 14px; }
+    .viewer-nav { width: 36px; height: 36px; font-size: 18px; }
+    .viewer-nav.prev { right: 12px; }
+    .viewer-nav.next { left: 12px; }
+    .thumb { flex-basis: 120px; }
 
-    .hero {
-        padding: 65px 0 75px;
-    }
+    .footer-grid { grid-template-columns: 1fr; gap: 26px; }
+    .form-grid, .contact-details { grid-template-columns: 1fr; }
+    .form-box { padding: 24px 18px; }
+    .contact-box { padding: 38px 20px; }
+    .contact-box h2 { font-size: 22px; }
 
-    .hero-inner,
-    .about-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .hero h1 {
-        font-size: 32px;
-    }
-
-    .hero-visual {
-        margin-top: 15px;
-        padding: 8px;
-    }
-
-    .dashboard {
-        transform: none;
-    }
-
-    .section {
-        padding: 65px 0;
-    }
-
-    .section-heading h2 {
-        font-size: 24px;
-    }
-
-    .features-grid,
-    .why-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-    }
-
-    .feature-card {
-        padding: 19px 15px;
-    }
-
-    .feature-card h3 {
-        font-size: 15px;
-    }
-
-    .feature-card p {
-        font-size: 12px;
-    }
-
-    .gallery-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .gallery-item img {
-        height: 220px;
-    }
-
-    .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .contact-box {
-        padding: 35px 20px;
-    }
-
-    .contact-box h2 {
-        font-size: 22px;
-    }
+    .lb-prev { right: 8px; }
+    .lb-next { left: 8px; }
 }
 
-@media(max-width:400px) {
-    .features-grid,
-    .why-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .hero-buttons .btn {
-        width: 100%;
-    }
+@media (max-width: 560px) {
+    .features-grid, .why-grid, .resources-grid, .steps { grid-template-columns: 1fr; }
+    .strip-grid { grid-template-columns: 1fr; }
+    .strip-item { border-left: none; border-bottom: 1px solid var(--border); }
+    .strip-item:last-child { border-bottom: none; }
+    .hero-buttons .btn { width: 100%; }
 }
 
-@media(prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
         animation-duration: .01ms !important;
     }
+    .js .reveal { opacity: 1; transform: none; }
 }
-
-/* SITE STATUS NOTICE */
-.site-notice {
-    background: linear-gradient(90deg, #f8f2e5, #fffaf0);
-    color: #59451f;
-    border-bottom: 1px solid rgba(198,164,92,.35);
-    padding: 12px 0;
-    font-size: 13px;
-    line-height: 2;
-}
-.site-notice strong { color: #8a672d; margin-left: 6px; }
-.site-notice .container { display: flex; align-items: flex-start; gap: 10px; }
-.site-notice .notice-icon { font-size: 17px; flex: 0 0 auto; }
-.contact-details {
-    display: grid; grid-template-columns: repeat(2, minmax(0,1fr));
-    gap: 12px; max-width: 850px; margin: 28px auto 0;
-}
-.contact-detail {
-    background: #fff; border: 1px solid var(--border); border-radius: 12px;
-    padding: 14px 16px; text-align: right; color: var(--text); font-size: 13px;
-}
-.contact-detail strong { display:block; color: var(--navy); margin-bottom: 3px; }
-.contact-detail a { color: #987638; overflow-wrap: anywhere; }
-.upcoming-section { padding: 55px 0; background: #fff; }
-.upcoming-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-.upcoming-card { border:1px dashed #d6c49c; background:#fffdf8; border-radius:14px; padding:18px; text-align:center; }
-.upcoming-card strong { display:block; color:var(--navy); font-size:14px; }
-.upcoming-card span { display:inline-block; margin-top:7px; color:#94723b; font-size:11px; background:#f6eedc; border-radius:20px; padding:2px 10px; }
-@media(max-width:700px) {
-  .site-notice .container { align-items:flex-start; }
-  .contact-details { grid-template-columns:1fr; }
-  .upcoming-grid { grid-template-columns:repeat(2,1fr); }
-}
-
 </style>
 </head>
 
 <body>
 
-<div class="site-notice" role="status" aria-label="اطلاعیه وضعیت وب‌سایت">
-  <div class="container">
-    <span class="notice-icon" aria-hidden="true">ℹ</span>
-    <div>
-      <strong>اطلاعیه مهم | وب‌سایت در حال تکمیل است.</strong>
-      بازدیدکننده گرامی، وب‌سایت KiA TECH در حال طراحی و تکمیل است. ممکن است برخی بخش‌ها هنوز آماده نباشند یا اطلاعات آن‌ها به‌روزرسانی نشده باشد. بابت این موضوع صمیمانه پوزش می‌طلبیم و از شکیبایی و همراهی شما سپاسگزاریم.
-    </div>
-  </div>
-</div>
+<a href="#main" class="skip-link">رفتن به محتوای اصلی</a>
+
+<!-- آیکن‌ها (SVG) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+        <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+        <symbol id="i-swap" viewBox="0 0 24 24"><path d="m17 3 4 4-4 4"/><path d="M3 7h18"/><path d="m7 21-4-4 4-4"/><path d="M21 17H3"/></symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+        <symbol id="i-box" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="i-insta" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+        <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+        <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></symbol>
+        <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+        <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17v4M17 19h4"/></symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+        <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+        <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+        <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+    </defs>
+</svg>
 
 <!-- HEADER -->
 
-<header>
+<header id="siteHeader">
     <div class="container header-inner">
 
         <a href="#home" class="logo">
-            <img src="assets/logo.webp" alt="لوگوی KiA TECH"
-                 onerror="this.style.display='none'">
+            <img src="assets/logo.webp" alt="لوگوی KiA TECH" width="54" height="54" onerror="this.style.display='none'">
             <div class="logo-text">
                 <strong>KiA TECH</strong>
                 <small>کیان افزار شمال</small>
             </div>
         </a>
 
-        <nav id="mainNav">
+        <nav id="mainNav" aria-label="منوی اصلی">
             <a href="#home">صفحه اصلی</a>
             <a href="#features">امکانات</a>
             <a href="#gallery">محیط نرم‌افزار</a>
             <a href="#about">درباره ما</a>
-            <a href="#upcoming">بخش‌های آینده</a>
+            <a href="#resources">دانلود و آموزش</a>
             <a href="#contact">تماس با ما</a>
         </nav>
 
         <div class="header-action">
-            <a class="phone-link phone-number" href="tel:09113215623">
-                0911 321 5623
+            <a class="phone-link phone-number" href="tel:09113215623">0911 321 5623</a>
+            <a href="#contact" class="btn btn-gold">درخواست دمو</a>
+            <a href="tel:09113215623" class="header-call" aria-label="تماس تلفنی">
+                <svg class="ico"><use href="#i-phone"/></svg>
             </a>
-            <a href="#contact" class="btn btn-gold">
-                درخواست دمو
-            </a>
-            <button class="menu-btn" id="menuBtn"
-                    aria-label="باز کردن منو" aria-expanded="false">
-                ☰
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mainNav">
+                <svg class="ico"><use href="#i-menu"/></svg>
             </button>
         </div>
 
     </div>
 </header>
 
+<main id="main">
 
 <!-- HERO -->
 
@@ -1147,6 +1116,7 @@ footer {
         <div class="hero-content reveal">
 
             <span class="hero-tag">
+                <svg class="ico"><use href="#i-spark"/></svg>
                 راهکاری هوشمند برای مدیریت کسب‌وکار
             </span>
 
@@ -1165,149 +1135,110 @@ footer {
             <div class="hero-buttons">
                 <a href="#contact" class="btn btn-gold">
                     درخواست مشاوره و دمو
-                    <span>←</span>
+                    <svg class="ico"><use href="#i-arrow"/></svg>
                 </a>
-
-                <a href="#features" class="btn btn-outline">
-                    مشاهده امکانات
-                </a>
+                <a href="#features" class="btn btn-outline">مشاهده امکانات</a>
             </div>
 
-            <div class="hero-note">
-                محصولی از گروه نرم‌افزاری کیان‌افزار شمال
-            </div>
+            <div class="hero-note">محصولی از گروه نرم‌افزاری کیان‌افزار شمال</div>
 
         </div>
 
-
-        <!-- تصویر گرافیکی نمونه داشبورد -->
-
         <div class="hero-visual reveal">
-
-            <div class="dashboard">
-
-                <div class="dashboard-top">
-                    <span>داشبورد مدیریت کیاتک</span>
-                    <div class="dashboard-dots">
-                        <i></i><i></i><i></i>
-                    </div>
+            <div class="window">
+                <div class="window-bar">
+                    <div class="window-dots"><i></i><i></i><i></i></div>
+                    <span>نرم‌افزار یکپارچه مالی کیاتک</span>
                 </div>
-
-                <div class="dashboard-content">
-
-                    <div class="dash-card">
-                        <small>مدیریت مالی</small>
-                        <strong>حسابداری</strong>
-                        <span>ثبت و کنترل اسناد</span>
-                    </div>
-
-                    <div class="dash-card">
-                        <small>مدیریت فروش</small>
-                        <strong>فاکتورها</strong>
-                        <span>خرید و فروش</span>
-                    </div>
-
-                    <div class="dash-card">
-                        <small>مدیریت انبار</small>
-                        <strong>کالاها</strong>
-                        <span>کنترل موجودی</span>
-                    </div>
-
-                    <div class="dash-card">
-                        <small>خزانه‌داری</small>
-                        <strong>دریافت و پرداخت</strong>
-                        <span>مدیریت وجوه</span>
-                    </div>
-
-                    <div class="dash-card chart-card">
-                        <small>نمایش گرافیکی اطلاعات</small>
-                        <div class="chart">
-                            <i></i><i></i><i></i><i></i>
-                            <i></i><i></i><i></i><i></i>
-                        </div>
-                    </div>
-
-                </div>
+                <picture>
+                    <source srcset="assets/KiA_TECH_Screenshot_09.webp" type="image/webp">
+                    <img src="assets/KiA_TECH_Screenshot_09.jpg"
+                         alt="صفحه اصلی نرم‌افزار KiA TECH"
+                         width="1600" height="859" fetchpriority="high"
+                         onerror="this.closest('.window').style.display='none'">
+                </picture>
             </div>
-
             <div class="floating-label">
-                ✦ دقت، سرعت و اطمینان در مدیریت
+                <svg class="ico"><use href="#i-shield"/></svg>
+                دقت، سرعت و اطمینان در مدیریت
             </div>
-
         </div>
 
     </div>
 </section>
 
+<!-- TRUST STRIP -->
+
+<div class="strip">
+  <div class="container">
+    <div class="strip-grid reveal">
+        <div class="strip-item">
+            <svg class="ico"><use href="#i-spark"/></svg>
+            <div><strong>محیط کاملاً فارسی</strong><span>متناسب با کسب‌وکار ایرانی</span></div>
+        </div>
+        <div class="strip-item">
+            <svg class="ico"><use href="#i-book"/></svg>
+            <div><strong>حسابداری تا انبار</strong><span>همه‌چیز در یک نرم‌افزار</span></div>
+        </div>
+        <div class="strip-item">
+            <svg class="ico"><use href="#i-chart"/></svg>
+            <div><strong>گزارش‌های مدیریتی</strong><span>تصمیم‌گیری آگاهانه‌تر</span></div>
+        </div>
+        <div class="strip-item">
+            <svg class="ico"><use href="#i-headset"/></svg>
+            <div><strong>پشتیبانی مستقیم</strong><span>ارتباط با گروه کیان‌افزار</span></div>
+        </div>
+    </div>
+  </div>
+</div>
 
 <!-- FEATURES -->
 
 <section class="section section-light" id="features">
-
     <div class="container">
 
         <div class="section-heading reveal">
             <span>امکانات و قابلیت‌ها</span>
             <h2>همه‌چیز برای مدیریت بهتر</h2>
-            <p>
-                ابزارهای موردنیاز کسب‌وکار خود را در یک محیط یکپارچه مدیریت کنید.
-            </p>
+            <p>ابزارهای موردنیاز کسب‌وکار خود را در یک محیط یکپارچه مدیریت کنید.</p>
         </div>
 
         <div class="features-grid">
 
             <div class="feature-card reveal">
-                <div class="feature-icon">▤</div>
+                <div class="feature-icon"><svg class="ico"><use href="#i-book"/></svg></div>
                 <h3>حسابداری عمومی</h3>
-                <p>
-                    ثبت اسناد حسابداری، دفتر کل، دفتر معین،
-                    ترازنامه و گزارش‌های مالی.
-                </p>
+                <p>ثبت اسناد حسابداری، دفتر کل، دفتر معین، ترازنامه و گزارش‌های مالی.</p>
             </div>
 
             <div class="feature-card reveal">
-                <div class="feature-icon">⇄</div>
+                <div class="feature-icon"><svg class="ico"><use href="#i-swap"/></svg></div>
                 <h3>خرید و فروش</h3>
-                <p>
-                    مدیریت فاکتورهای خرید و فروش، برگشت از فاکتور،
-                    مشتریان و تأمین‌کنندگان.
-                </p>
+                <p>مدیریت فاکتورهای خرید و فروش، برگشت از فاکتور، مشتریان و تأمین‌کنندگان.</p>
             </div>
 
             <div class="feature-card reveal">
-                <div class="feature-icon">▣</div>
+                <div class="feature-icon"><svg class="ico"><use href="#i-wallet"/></svg></div>
                 <h3>خزانه‌داری و چک</h3>
-                <p>
-                    مدیریت دریافت‌ها و پرداخت‌ها، چک‌های دریافتی
-                    و پرداختی، بانک و صندوق.
-                </p>
+                <p>مدیریت دریافت‌ها و پرداخت‌ها، چک‌های دریافتی و پرداختی، بانک و صندوق.</p>
             </div>
 
             <div class="feature-card reveal">
-                <div class="feature-icon">▦</div>
+                <div class="feature-icon"><svg class="ico"><use href="#i-box"/></svg></div>
                 <h3>مدیریت انبار</h3>
-                <p>
-                    کنترل موجودی کالا، ورود و خروج انبار،
-                    گردش کالا و گزارش کاردکس.
-                </p>
+                <p>کنترل موجودی کالا، ورود و خروج انبار، گردش کالا و گزارش کاردکس.</p>
             </div>
 
             <div class="feature-card reveal">
-                <div class="feature-icon">▥</div>
+                <div class="feature-icon"><svg class="ico"><use href="#i-chart"/></svg></div>
                 <h3>گزارش‌های مدیریتی</h3>
-                <p>
-                    بررسی اطلاعات مالی و عملیاتی و دسترسی
-                    به گزارش‌های متنوع مدیریتی.
-                </p>
+                <p>بررسی اطلاعات مالی و عملیاتی و دسترسی به گزارش‌های متنوع مدیریتی.</p>
             </div>
 
             <div class="feature-card reveal">
-                <div class="feature-icon">▤</div>
+                <div class="feature-icon"><svg class="ico"><use href="#i-users"/></svg></div>
                 <h3>مدیریت اشخاص</h3>
-                <p>
-                    سامان‌دهی اطلاعات مشتریان، فروشندگان،
-                    حساب‌ها و گردش مالی اشخاص.
-                </p>
+                <p>سامان‌دهی اطلاعات مشتریان، فروشندگان، حساب‌ها و گردش مالی اشخاص.</p>
             </div>
 
         </div>
@@ -1315,224 +1246,344 @@ footer {
     </div>
 </section>
 
+<!-- GALLERY -->
+
+<section class="section" id="gallery">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span>محیط نرم‌افزار</span>
+            <h2>نگاهی به دنیای KiA TECH</h2>
+            <p>با محیط کاربری نرم‌افزار حسابداری کیاتک آشنا شوید.</p>
+        </div>
+
+        <div class="showcase reveal">
+
+            <div class="viewer">
+                <button type="button" class="viewer-stage" id="openShot" aria-label="نمایش بزرگ‌تر تصویر">
+                    <img id="shotMain" src="assets/KiA_TECH_Screenshot_01.webp" alt="اسناد پرداختنی و مدیریت چک" width="1600" height="859">
+                </button>
+                <button type="button" class="viewer-nav prev" id="shotPrev" aria-label="تصویر قبلی"><svg class="ico"><use href="#i-chev-r"/></svg></button>
+                <button type="button" class="viewer-nav next" id="shotNext" aria-label="تصویر بعدی"><svg class="ico"><use href="#i-chev-l"/></svg></button>
+                <div class="viewer-meta">
+                    <strong id="shotTitle">اسناد پرداختنی و مدیریت چک</strong>
+                    <span id="shotCount">۱ از ۸</span>
+                </div>
+            </div>
+
+            <div class="thumbs" id="thumbs" role="tablist" aria-label="تصاویر نرم‌افزار">
+                <button type="button" class="thumb" role="tab" aria-selected="true" data-src="assets/KiA_TECH_Screenshot_01.webp" data-title="اسناد پرداختنی و مدیریت چک">
+                    <img src="assets/KiA_TECH_Screenshot_01.webp" alt="" loading="lazy" width="320" height="172"><span>اسناد پرداختنی و چک</span>
+                </button>
+                <button type="button" class="thumb" role="tab" aria-selected="false" data-src="assets/KiA_TECH_Screenshot_02.webp" data-title="اسناد دریافتنی">
+                    <img src="assets/KiA_TECH_Screenshot_02.webp" alt="" loading="lazy" width="320" height="172"><span>اسناد دریافتنی</span>
+                </button>
+                <button type="button" class="thumb" role="tab" aria-selected="false" data-src="assets/KiA_TECH_Screenshot_03.webp" data-title="فاکتور سریع فروش">
+                    <img src="assets/KiA_TECH_Screenshot_03.webp" alt="" loading="lazy" width="320" height="172"><span>فاکتور سریع فروش</span>
+                </button>
+                <button type="button" class="thumb" role="tab" aria-selected="false" data-src="assets/KiA_TECH_Screenshot_04.webp" data-title="فاکتور فروش">
+                    <img src="assets/KiA_TECH_Screenshot_04.webp" alt="" loading="lazy" width="320" height="172"><span>فاکتور فروش</span>
+                </button>
+                <button type="button" class="thumb" role="tab" aria-selected="false" data-src="assets/KiA_TECH_Screenshot_05.webp" data-title="گزارش تراز کل">
+                    <img src="assets/KiA_TECH_Screenshot_05.webp" alt="" loading="lazy" width="320" height="172"><span>گزارش تراز کل</span>
+                </button>
+                <button type="button" class="thumb" role="tab" aria-selected="false" data-src="assets/KiA_TECH_Screenshot_06.webp" data-title="دفاتر حسابداری">
+                    <img src="assets/KiA_TECH_Screenshot_06.webp" alt="" loading="lazy" width="320" height="172"><span>دفاتر حسابداری</span>
+                </button>
+                <button type="button" class="thumb" role="tab" aria-selected="false" data-src="assets/KiA_TECH_Screenshot_07.webp" data-title="مدیریت حساب‌ها و اشخاص">
+                    <img src="assets/KiA_TECH_Screenshot_07.webp" alt="" loading="lazy" width="320" height="172"><span>حساب‌ها و اشخاص</span>
+                </button>
+                <button type="button" class="thumb" role="tab" aria-selected="false" data-src="assets/KiA_TECH_Screenshot_09.webp" data-title="صفحه اصلی نرم‌افزار">
+                    <img src="assets/KiA_TECH_Screenshot_09.webp" alt="" loading="lazy" width="320" height="172"><span>صفحه اصلی نرم‌افزار</span>
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+</section>
 
 <!-- ABOUT -->
 
-<section class="section" id="about">
-
+<section class="section section-light" id="about">
     <div class="container about-grid">
 
         <div class="about-content reveal">
 
             <span class="about-label">درباره محصول</span>
 
-            <h2>
-                حسابداری دقیق،
-                <span class="gold">مدیریت هوشمند</span>
-            </h2>
+            <h2>حسابداری دقیق، <span class="gold">مدیریت هوشمند</span></h2>
 
             <p>
-                نرم‌افزار حسابداری KiA TECH محصول گروه نرم‌افزاری
-                کیان‌افزار شمال است که با هدف ساده‌سازی فرآیندهای
-                حسابداری و مدیریت کسب‌وکار طراحی و توسعه یافته است.
+                نرم‌افزار حسابداری KiA TECH محصول گروه نرم‌افزاری کیان‌افزار شمال است
+                که با هدف ساده‌سازی فرآیندهای حسابداری و مدیریت کسب‌وکار طراحی و توسعه یافته است.
             </p>
 
             <p>
-                تمرکز ما بر ارائه محیطی فارسی، کاربردی و قابل اطمینان
-                برای ثبت اطلاعات مالی، مدیریت عملیات و دسترسی به
-                گزارش‌های موردنیاز کسب‌وکارها است.
+                تمرکز ما بر ارائه محیطی فارسی، کاربردی و قابل اطمینان برای ثبت اطلاعات مالی،
+                مدیریت عملیات و دسترسی به گزارش‌های موردنیاز کسب‌وکارها است.
             </p>
 
             <p>
-                ما در مسیر توسعه کیاتک، به بهبود تجربه کاربری،
-                دقت محاسبات و پاسخ‌گویی به نیازهای واقعی مشتریان
-                توجه ویژه داریم.
+                ما در مسیر توسعه کیاتک، به بهبود تجربه کاربری، دقت محاسبات و پاسخ‌گویی
+                به نیازهای واقعی مشتریان توجه ویژه داریم.
             </p>
 
-            <a href="#contact" class="btn btn-gold">
-                ارتباط با کارشناسان
-            </a>
+            <div class="pill-list">
+                <span class="pill"><svg class="ico"><use href="#i-check"/></svg>محیط فارسی</span>
+                <span class="pill"><svg class="ico"><use href="#i-check"/></svg>دقت محاسبات</span>
+                <span class="pill"><svg class="ico"><use href="#i-check"/></svg>تجربه کاربری ساده</span>
+                <span class="pill"><svg class="ico"><use href="#i-check"/></svg>پاسخ‌گویی به نیاز مشتری</span>
+            </div>
+
+            <a href="#contact" class="btn btn-gold">ارتباط با کارشناسان</a>
 
         </div>
 
         <div class="about-visual reveal">
             <div class="about-logo">
-                <img src="assets/logo.webp" alt="KiA TECH"
-                     onerror="this.style.display='none'">
+                <img src="assets/logo.webp" alt="KiA TECH" width="130" height="130" onerror="this.style.display='none'">
                 <strong>KiA TECH</strong>
                 <span>SOFTWARE GROUP</span>
             </div>
         </div>
 
     </div>
-
 </section>
 
+<!-- WHY -->
 
-<!-- GALLERY -->
-
-<section class="section section-light" id="gallery">
-
-    <div class="container">
-
-        <div class="section-heading reveal">
-            <span>محیط نرم‌افزار</span>
-            <h2>نگاهی به دنیای KiA TECH</h2>
-            <p>
-                با محیط کاربری نرم‌افزار حسابداری کیاتک آشنا شوید.
-            </p>
-        </div>
-
-        <div class="gallery-grid">
-
-            <div class="gallery-item reveal" onclick="openImage('assets/KiA_TECH_Screenshot_01.jpg')">
-                <img src="assets/KiA_TECH_Screenshot_01.jpg" alt="فرم اسناد پرداختنی و مدیریت چک" loading="lazy" onerror="this.closest('.gallery-item').style.display='none'">
-                <div class="gallery-caption">اسناد پرداختنی و مدیریت چک</div>
-            </div>
-            <div class="gallery-item reveal" onclick="openImage('assets/KiA_TECH_Screenshot_02.jpg')">
-                <img src="assets/KiA_TECH_Screenshot_02.jpg" alt="فرم اسناد دریافتنی" loading="lazy" onerror="this.closest('.gallery-item').style.display='none'">
-                <div class="gallery-caption">اسناد دریافتنی</div>
-            </div>
-            <div class="gallery-item reveal" onclick="openImage('assets/KiA_TECH_Screenshot_03.jpg')">
-                <img src="assets/KiA_TECH_Screenshot_03.jpg" alt="فاکتور سریع فروش" loading="lazy" onerror="this.closest('.gallery-item').style.display='none'">
-                <div class="gallery-caption">فاکتور سریع فروش</div>
-            </div>
-            <div class="gallery-item reveal" onclick="openImage('assets/KiA_TECH_Screenshot_04.jpg')">
-                <img src="assets/KiA_TECH_Screenshot_04.jpg" alt="فرم فاکتور فروش" loading="lazy" onerror="this.closest('.gallery-item').style.display='none'">
-                <div class="gallery-caption">فاکتور فروش</div>
-            </div>
-            <div class="gallery-item reveal" onclick="openImage('assets/KiA_TECH_Screenshot_05.jpg')">
-                <img src="assets/KiA_TECH_Screenshot_05.jpg" alt="گزارش تراز کل" loading="lazy" onerror="this.closest('.gallery-item').style.display='none'">
-                <div class="gallery-caption">گزارش تراز کل</div>
-            </div>
-            <div class="gallery-item reveal" onclick="openImage('assets/KiA_TECH_Screenshot_06.jpg')">
-                <img src="assets/KiA_TECH_Screenshot_06.jpg" alt="گزارش دفاتر حسابداری" loading="lazy" onerror="this.closest('.gallery-item').style.display='none'">
-                <div class="gallery-caption">دفاتر حسابداری</div>
-            </div>
-            <div class="gallery-item reveal" onclick="openImage('assets/KiA_TECH_Screenshot_07.jpg')">
-                <img src="assets/KiA_TECH_Screenshot_07.jpg" alt="فهرست کلینیک حساب‌ها و اشخاص" loading="lazy" onerror="this.closest('.gallery-item').style.display='none'">
-                <div class="gallery-caption">مدیریت حساب‌ها و اشخاص</div>
-            </div>
-            <div class="gallery-item reveal" onclick="openImage('assets/KiA_TECH_Screenshot_08.jpg')">
-                <img src="assets/KiA_TECH_Screenshot_08.jpg" alt="نمای فهرست حساب‌ها" loading="lazy" onerror="this.closest('.gallery-item').style.display='none'">
-                <div class="gallery-caption">فهرست حساب‌ها</div>
-            </div>
-            <div class="gallery-item reveal" onclick="openImage('assets/KiA_TECH_Screenshot_09.jpg')">
-                <img src="assets/KiA_TECH_Screenshot_09.jpg" alt="صفحه اصلی نرم‌افزار KiA TECH" loading="lazy" onerror="this.closest('.gallery-item').style.display='none'">
-                <div class="gallery-caption">صفحه اصلی نرم‌افزار</div>
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- WHY KIA TECH -->
-
-<section class="section why-section">
-
+<section class="section why-section" id="why">
     <div class="container">
 
         <div class="section-heading reveal">
             <span>انتخاب مطمئن</span>
             <h2>چرا KiA TECH؟</h2>
-            <p>
-                همراه شما در مسیر مدیریت بهتر کسب‌وکار
-            </p>
+            <p>همراه شما در مسیر مدیریت بهتر کسب‌وکار</p>
         </div>
 
         <div class="why-grid">
 
             <div class="why-card reveal">
-                <div class="icon">✦</div>
+                <div class="icon"><svg class="ico"><use href="#i-spark"/></svg></div>
                 <h3>محیط کاربری فارسی</h3>
-                <p>
-                    طراحی محیط نرم‌افزار با توجه به نیاز
-                    کاربران و فرآیندهای کسب‌وکارهای ایرانی.
-                </p>
+                <p>طراحی محیط نرم‌افزار با توجه به نیاز کاربران و فرآیندهای کسب‌وکارهای ایرانی.</p>
             </div>
 
             <div class="why-card reveal">
-                <div class="icon">◈</div>
+                <div class="icon"><svg class="ico"><use href="#i-headset"/></svg></div>
                 <h3>پشتیبانی و همراهی</h3>
-                <p>
-                    ارتباط مستقیم با گروه نرم‌افزاری
-                    کیان‌افزار شمال برای راهنمایی و پشتیبانی.
-                </p>
+                <p>ارتباط مستقیم با گروه نرم‌افزاری کیان‌افزار شمال برای راهنمایی و پشتیبانی.</p>
             </div>
 
             <div class="why-card reveal">
-                <div class="icon">⟳</div>
+                <div class="icon"><svg class="ico"><use href="#i-refresh"/></svg></div>
                 <h3>توسعه مستمر</h3>
-                <p>
-                    بهبود امکانات و ارتقای نرم‌افزار
-                    متناسب با نیازهای جدید کسب‌وکارها.
-                </p>
+                <p>بهبود امکانات و ارتقای نرم‌افزار متناسب با نیازهای جدید کسب‌وکارها.</p>
             </div>
 
         </div>
 
     </div>
-
 </section>
 
+<!-- STEPS -->
 
-<!-- UPCOMING SECTIONS -->
-<section class="upcoming-section" id="upcoming">
-  <div class="container">
-    <div class="section-heading reveal">
-      <span>در حال آماده‌سازی</span>
-      <h2>بخش‌های دیگر وب‌سایت</h2>
-      <p>این امکانات در برنامه تکمیل وب‌سایت قرار دارند و به‌تدریج فعال می‌شوند.</p>
+<section class="section" id="steps">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span>مسیر شروع</span>
+            <h2>شروع کار با کیاتک</h2>
+            <p>از اولین تماس تا استفاده روزمره، در کنار شما هستیم.</p>
+        </div>
+
+        <div class="steps">
+
+            <div class="step reveal">
+                <svg class="ico"><use href="#i-phone"/></svg>
+                <h3>تماس و مشاوره</h3>
+                <p>نیاز و نوع فعالیت کسب‌وکارتان را با کارشناسان ما در میان بگذارید.</p>
+            </div>
+
+            <div class="step reveal">
+                <svg class="ico"><use href="#i-chart"/></svg>
+                <h3>آشنایی با نرم‌افزار</h3>
+                <p>امکانات کیاتک را متناسب با نیاز خود ببینید و بررسی کنید.</p>
+            </div>
+
+            <div class="step reveal">
+                <svg class="ico"><use href="#i-wrench"/></svg>
+                <h3>نصب و راه‌اندازی</h3>
+                <p>نرم‌افزار برای کسب‌وکار شما نصب و آماده استفاده می‌شود.</p>
+            </div>
+
+            <div class="step reveal">
+                <svg class="ico"><use href="#i-headset"/></svg>
+                <h3>پشتیبانی و همراهی</h3>
+                <p>در طول استفاده از نرم‌افزار، با گروه کیان‌افزار در ارتباط هستید.</p>
+            </div>
+
+        </div>
+
     </div>
-    <div class="upcoming-grid">
-      <div class="upcoming-card"><strong>مرکز دانلود</strong><span>به‌زودی</span></div>
-      <div class="upcoming-card"><strong>آموزش و راهنمای نرم‌افزار</strong><span>به‌زودی</span></div>
-      <div class="upcoming-card"><strong>اخبار و معرفی نسخه‌ها</strong><span>به‌زودی</span></div>
-      <div class="upcoming-card"><strong>درخواست نصب و راه‌اندازی</strong><span>به‌زودی</span></div>
-    </div>
-  </div>
 </section>
 
+<!-- RESOURCES -->
+
+<section class="section section-light" id="resources">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span>دانلود و آموزش</span>
+            <h2>مرکز دانلود، آموزش و راه‌اندازی</h2>
+            <p>بخش‌هایی که به‌زودی فعال می‌شوند؛ برای اطلاع از زمان انتشار، پیام بدهید.</p>
+        </div>
+
+        <div class="resources-grid">
+
+            <div class="res-card reveal">
+                <div class="res-icon"><svg class="ico"><use href="#i-download"/></svg></div>
+                <span class="res-status soon">به‌زودی</span>
+                <h3>مرکز دانلود</h3>
+                <p>دریافت نسخه‌ها و ابزارهای مرتبط با نرم‌افزار کیاتک.</p>
+                <a class="btn btn-ghost btn-sm" href="https://wa.me/989113215623?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D9%84%D8%B7%D9%81%D8%A7%D9%8B%20%D9%87%D9%86%DA%AF%D8%A7%D9%85%20%D8%B1%D8%A7%D9%87%E2%80%8C%D8%A7%D9%86%D8%AF%D8%A7%D8%B2%DB%8C%20%D9%85%D8%B1%DA%A9%D8%B2%20%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF%20%DA%A9%DB%8C%D8%A7%D8%AA%DA%A9%20%D8%A8%D9%87%20%D9%85%D9%86%20%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%20%D8%AF%D9%87%DB%8C%D8%AF." target="_blank" rel="noopener">
+                    <svg class="ico"><use href="#i-chat"/></svg>اطلاع‌رسانی در واتساپ
+                </a>
+            </div>
+
+            <div class="res-card reveal">
+                <div class="res-icon"><svg class="ico"><use href="#i-cap"/></svg></div>
+                <span class="res-status soon">به‌زودی</span>
+                <h3>آموزش و راهنما</h3>
+                <p>آموزش و راهنمای استفاده از بخش‌های مختلف نرم‌افزار.</p>
+                <a class="btn btn-ghost btn-sm" href="https://wa.me/989113215623?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D9%84%D8%B7%D9%81%D8%A7%D9%8B%20%D9%87%D9%86%DA%AF%D8%A7%D9%85%20%D8%A7%D9%86%D8%AA%D8%B4%D8%A7%D8%B1%20%D8%A2%D9%85%D9%88%D8%B2%D8%B4%E2%80%8C%D9%87%D8%A7%20%D9%88%20%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C%20%D9%86%D8%B1%D9%85%E2%80%8C%D8%A7%D9%81%D8%B2%D8%A7%D8%B1%20%DA%A9%DB%8C%D8%A7%D8%AA%DA%A9%20%D8%A8%D9%87%20%D9%85%D9%86%20%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%20%D8%AF%D9%87%DB%8C%D8%AF." target="_blank" rel="noopener">
+                    <svg class="ico"><use href="#i-chat"/></svg>اطلاع‌رسانی در واتساپ
+                </a>
+            </div>
+
+            <div class="res-card reveal">
+                <div class="res-icon"><svg class="ico"><use href="#i-news"/></svg></div>
+                <span class="res-status soon">به‌زودی</span>
+                <h3>اخبار و نسخه‌ها</h3>
+                <p>اخبار گروه و معرفی نسخه‌ها و امکانات جدید کیاتک.</p>
+                <a class="btn btn-ghost btn-sm" href="https://wa.me/989113215623?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D9%84%D8%B7%D9%81%D8%A7%D9%8B%20%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1%20%D9%88%20%D9%86%D8%B3%D8%AE%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C%20%D8%AC%D8%AF%DB%8C%D8%AF%20%DA%A9%DB%8C%D8%A7%D8%AA%DA%A9%20%D8%B1%D8%A7%20%D8%A8%D9%87%20%D9%85%D9%86%20%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%20%D8%AF%D9%87%DB%8C%D8%AF." target="_blank" rel="noopener">
+                    <svg class="ico"><use href="#i-chat"/></svg>اطلاع‌رسانی در واتساپ
+                </a>
+            </div>
+
+            <div class="res-card reveal">
+                <div class="res-icon"><svg class="ico"><use href="#i-wrench"/></svg></div>
+                <span class="res-status open">فعال</span>
+                <h3>نصب و راه‌اندازی</h3>
+                <p>برای نصب و راه‌اندازی نرم‌افزار در کسب‌وکار خود، درخواست ثبت کنید.</p>
+                <a class="btn btn-gold btn-sm" href="#contact" data-prefill="درخواست نصب و راه‌اندازی نرم‌افزار کیاتک را دارم.">
+                    ثبت درخواست
+                    <svg class="ico"><use href="#i-arrow"/></svg>
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FAQ -->
+
+<section class="section" id="faq">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span>پرسش‌های متداول</span>
+            <h2>پاسخ چند سؤال رایج</h2>
+            <p>اگر پرسش دیگری دارید، با ما تماس بگیرید.</p>
+        </div>
+
+        <div class="faq-list">
+
+            <details class="faq-item reveal">
+                <summary>آیا محیط نرم‌افزار فارسی است؟<svg class="ico"><use href="#i-plus"/></svg></summary>
+                <p>بله. کیاتک با محیط فارسی و متناسب با نیاز کاربران و فرآیندهای کسب‌وکارهای ایرانی طراحی شده است.</p>
+            </details>
+
+            <details class="faq-item reveal">
+                <summary>نرم‌افزار شامل چه بخش‌هایی است؟<svg class="ico"><use href="#i-plus"/></svg></summary>
+                <p>حسابداری عمومی، خرید و فروش، خزانه‌داری و چک، مدیریت انبار، گزارش‌های مدیریتی و مدیریت اشخاص. جزئیات هر بخش را در قسمت «امکانات» و «محیط نرم‌افزار» ببینید.</p>
+            </details>
+
+            <details class="faq-item reveal">
+                <summary>چطور می‌توانم نرم‌افزار را ببینم؟<svg class="ico"><use href="#i-plus"/></svg></summary>
+                <p>از طریق فرم پایین همین صفحه، تماس تلفنی یا واتساپ درخواست مشاوره و دمو بدهید؛ کارشناسان ما با شما هماهنگ می‌کنند.</p>
+            </details>
+
+            <details class="faq-item reveal">
+                <summary>پشتیبانی چگونه انجام می‌شود؟<svg class="ico"><use href="#i-plus"/></svg></summary>
+                <p>شما مستقیم با گروه نرم‌افزاری کیان‌افزار شمال در ارتباط هستید و از طریق تلفن و واتساپ می‌توانید راهنمایی و پشتیبانی بگیرید.</p>
+            </details>
+
+        </div>
+
+    </div>
+</section>
 
 <!-- CONTACT -->
 
 <section class="contact-section" id="contact">
-
     <div class="container">
 
         <div class="contact-box reveal">
 
             <h2>آماده‌اید مدیریت کسب‌وکارتان را متحول کنید؟</h2>
 
-            <p>
-                برای دریافت مشاوره، آشنایی با امکانات و درخواست
-                نمایش نرم‌افزار با ما در ارتباط باشید.
-            </p>
+            <p>برای دریافت مشاوره، آشنایی با امکانات و درخواست نمایش نرم‌افزار با ما در ارتباط باشید.</p>
 
             <div class="contact-buttons">
-
                 <a href="tel:09113215623" class="btn btn-gold">
-                    ☎ تماس با ما
+                    <svg class="ico"><use href="#i-phone"/></svg>تماس با ما
                 </a>
-
-                <a href="https://wa.me/989113215623"
-                   target="_blank" rel="noopener"
-                   class="btn btn-outline">
-                    پیام در واتساپ
+                <a href="https://wa.me/989113215623?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D9%85%DB%8C%E2%80%8C%D8%AE%D9%88%D8%A7%D9%87%D9%85%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%D9%86%D8%B1%D9%85%E2%80%8C%D8%A7%D9%81%D8%B2%D8%A7%D8%B1%20%D8%AD%D8%B3%D8%A7%D8%A8%D8%AF%D8%A7%D8%B1%DB%8C%20%DA%A9%DB%8C%D8%A7%D8%AA%DA%A9%20%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87%20%D8%A8%DA%AF%DB%8C%D8%B1%D9%85."
+                   target="_blank" rel="noopener" class="btn btn-outline">
+                    <svg class="ico"><use href="#i-chat"/></svg>پیام در واتساپ
                 </a>
-
             </div>
 
         </div>
 
         <div class="contact-details reveal">
-            <div class="contact-detail"><strong>نشانی دفتر</strong><a href="https://www.google.com/maps/search/?api=1&query=%D8%A2%D9%85%D9%84%20%D8%AE%DB%8C%D8%A7%D8%A8%D8%A7%D9%86%20%D8%A7%D9%85%D8%A7%D9%85%20%D8%B1%D8%B6%D8%A7%20%D8%B1%D8%B6%D9%88%D8%A7%D9%86%2053" target="_blank" rel="noopener">آمل، خیابان امام رضا، رضوان ۵۳</a></div>
-            <div class="contact-detail"><strong>تلفن و واتساپ</strong><a href="tel:09113215623" class="phone-number">09113215623</a> · <a href="https://wa.me/989113215623" target="_blank" rel="noopener">ارسال پیام در واتساپ</a></div>
-            <div class="contact-detail"><strong>اینستاگرام</strong><a href="https://www.instagram.com/Kian.soft.Ir/" target="_blank" rel="noopener">@Kian.soft.Ir</a></div>
-            <div class="contact-detail"><strong>پست الکترونیکی</strong><a href="mailto:Kian.soft.ir@gmail.com">Kian.soft.ir@gmail.com</a></div>
+
+            <div class="contact-detail">
+                <svg class="ico"><use href="#i-pin"/></svg>
+                <div>
+                    <strong>نشانی دفتر</strong>
+                    <a href="https://www.google.com/maps/search/?api=1&query=%D8%A2%D9%85%D9%84%20%D8%AE%DB%8C%D8%A7%D8%A8%D8%A7%D9%86%20%D8%A7%D9%85%D8%A7%D9%85%20%D8%B1%D8%B6%D8%A7%20%D8%B1%D8%B6%D9%88%D8%A7%D9%86%2053" target="_blank" rel="noopener">آمل، خیابان امام رضا، رضوان ۵۳</a>
+                </div>
+            </div>
+
+            <div class="contact-detail">
+                <svg class="ico"><use href="#i-phone"/></svg>
+                <div>
+                    <strong>تلفن و واتساپ</strong>
+                    <a href="tel:09113215623" class="phone-number">09113215623</a>
+                    · <a href="https://wa.me/989113215623" target="_blank" rel="noopener">ارسال پیام در واتساپ</a>
+                </div>
+            </div>
+
+            <div class="contact-detail">
+                <svg class="ico"><use href="#i-insta"/></svg>
+                <div>
+                    <strong>اینستاگرام</strong>
+                    <a href="https://www.instagram.com/Kian.soft.Ir/" target="_blank" rel="noopener"><bdi dir="ltr">@Kian.soft.Ir</bdi></a>
+                </div>
+            </div>
+
+            <div class="contact-detail">
+                <svg class="ico"><use href="#i-mail"/></svg>
+                <div>
+                    <strong>پست الکترونیکی</strong>
+                    <a href="mailto:Kian.soft.ir@gmail.com"><bdi dir="ltr">Kian.soft.ir@gmail.com</bdi></a>
+                </div>
+            </div>
+
         </div>
 
         <!-- REQUEST FORM -->
@@ -1540,25 +1591,24 @@ footer {
         <div class="form-box reveal">
 
             <h3>درخواست مشاوره و دریافت دمو</h3>
+            <p>فرم را پر کنید؛ در اولین فرصت با شما تماس می‌گیریم.</p>
 
-            <form id="requestForm" method="POST" action="https://script.google.com/macros/s/AKfycbz1DojPfCBA85PHA6mVYiRNv2HZkD_2WbtMqxYg8Qwk9x0eVgzYmgRUiv5h8p4iQULQBw/exec" target="_blank">
+            <form id="requestForm" method="POST" target="_blank"
+                  action="https://script.google.com/macros/s/AKfycbz1DojPfCBA85PHA6mVYiRNv2HZkD_2WbtMqxYg8Qwk9x0eVgzYmgRUiv5h8p4iQULQBw/exec">
 
                 <div class="form-grid">
 
                     <div class="form-group">
-                        <label for="customerName">نام و نام خانوادگی</label>
+                        <label for="customerName">نام و نام خانوادگی <em>*</em></label>
                         <input type="text" id="customerName" name="customerName"
-                               placeholder="نام خود را وارد کنید"
-                               required>
+                               placeholder="نام خود را وارد کنید" autocomplete="name" required>
                     </div>
 
                     <div class="form-group">
-                        <label for="customerPhone">شماره تماس</label>
+                        <label for="customerPhone">شماره تماس <em>*</em></label>
                         <input type="tel" id="customerPhone" name="customerPhone"
-                               placeholder="مثلاً 09111234567"
-                               pattern="09[0-9]{9}"
-                               maxlength="11"
-                               required>
+                               placeholder="مثلاً 09111234567" inputmode="tel"
+                               autocomplete="tel" maxlength="14" required>
                     </div>
 
                     <div class="form-group full">
@@ -1573,10 +1623,16 @@ footer {
                                   placeholder="در صورت تمایل توضیحات بیشتری بنویسید..."></textarea>
                     </div>
 
+                    <!-- فیلد مخفی ضد اسپم؛ نباید پر شود -->
+                    <div class="hp" aria-hidden="true">
+                        <label for="website">وب‌سایت</label>
+                        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+
                     <div class="form-group full">
-                        <button type="submit" class="btn btn-gold">
-                            ثبت و ارسال درخواست
-                        </button>
+                        <button type="submit" class="btn btn-gold" id="submitBtn">ثبت و ارسال درخواست</button>
                     </div>
 
                 </div>
@@ -1586,23 +1642,27 @@ footer {
         </div>
 
     </div>
-
 </section>
 
+</main>
 
 <!-- FOOTER -->
 
 <footer>
-
     <div class="container">
 
         <div class="footer-grid">
 
             <div class="footer-brand">
-                <strong>KiA TECH</strong>
+                <a href="#home" class="logo">
+                    <img src="assets/logo.webp" alt="" width="46" height="46" onerror="this.style.display='none'">
+                    <div class="logo-text">
+                        <strong>KiA TECH</strong>
+                        <small>کیان افزار شمال</small>
+                    </div>
+                </a>
                 <p>
-                    نرم‌افزار حسابداری کیاتک،
-                    محصول گروه نرم‌افزاری کیان‌افزار شمال.
+                    نرم‌افزار حسابداری کیاتک، محصول گروه نرم‌افزاری کیان‌افزار شمال.
                     همراه شما در مدیریت دقیق‌تر کسب‌وکار.
                 </p>
             </div>
@@ -1611,8 +1671,10 @@ footer {
                 <h3>دسترسی سریع</h3>
                 <a href="#home">صفحه اصلی</a>
                 <a href="#features">امکانات نرم‌افزار</a>
-                <a href="#gallery">گالری تصاویر</a>
+                <a href="#gallery">محیط نرم‌افزار</a>
                 <a href="#about">درباره ما</a>
+                <a href="#resources">دانلود و آموزش</a>
+                <a href="#faq">پرسش‌های متداول</a>
             </div>
 
             <div class="footer-column">
@@ -1628,118 +1690,247 @@ footer {
 
         <div class="footer-bottom">
             © <span id="year"></span>
-            گروه نرم‌افزاری کیان‌افزار شمال
-            | تمامی حقوق محفوظ است.
+            گروه نرم‌افزاری کیان‌افزار شمال | تمامی حقوق محفوظ است.
         </div>
 
     </div>
-
 </footer>
 
+<!-- FLOATING BUTTONS -->
 
-<!-- WHATSAPP FLOATING BUTTON -->
-<a href="https://wa.me/989113215623" target="_blank" rel="noopener"
-   class="whatsapp" aria-label="ارتباط با واتساپ">✆</a>
+<button type="button" class="to-top" id="toTop" aria-label="بازگشت به بالای صفحه">
+    <svg class="ico"><use href="#i-up"/></svg>
+</button>
 
+<a href="https://wa.me/989113215623" target="_blank" rel="noopener" class="whatsapp" aria-label="ارتباط با واتساپ">
+    <svg class="ico"><use href="#i-chat"/></svg>
+</a>
 
 <!-- IMAGE LIGHTBOX -->
 
-<div class="lightbox" id="lightbox"
-     onclick="closeImage()">
-
-    <button class="lightbox-close"
-            aria-label="بستن تصویر"
-            onclick="closeImage()">×</button>
-
-    <img id="lightboxImage" src="" alt="نمای بزرگ تصویر"
-         onclick="event.stopPropagation()">
-
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="نمایش تصویر">
+    <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="بستن تصویر"><svg class="ico"><use href="#i-x"/></svg></button>
+    <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="تصویر قبلی"><svg class="ico"><use href="#i-chev-r"/></svg></button>
+    <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="تصویر بعدی"><svg class="ico"><use href="#i-chev-l"/></svg></button>
+    <figure>
+        <img id="lbImage" alt="">
+        <figcaption><strong id="lbTitle"></strong><span id="lbCount"></span></figcaption>
+    </figure>
 </div>
 
-
 <script>
+(function () {
+    'use strict';
 
-// MOBILE MENU
+    var $  = function (s, c) { return (c || document).querySelector(s); };
+    var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-const menuBtn = document.getElementById('menuBtn');
-const mainNav = document.getElementById('mainNav');
+    var FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+    function toFa(n) { return String(n).replace(/\d/g, function (d) { return FA_DIGITS[d]; }); }
+    function toEn(s) {
+        return String(s)
+            .replace(/[۰-۹]/g, function (d) { return FA_DIGITS.indexOf(d); })
+            .replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); });
+    }
 
-menuBtn.addEventListener('click', () => {
-    const isOpen = mainNav.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', isOpen);
-    menuBtn.textContent = isOpen ? '×' : '☰';
-});
+    /* ---------- هدر: سایه هنگام اسکرول و دکمه بازگشت به بالا ---------- */
+    var header = $('#siteHeader');
+    var toTop = $('#toTop');
+    function onScroll() {
+        header.classList.toggle('scrolled', window.scrollY > 20);
+        toTop.classList.toggle('show', window.scrollY > 700);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
-document.querySelectorAll('#mainNav a').forEach(link => {
-    link.addEventListener('click', () => {
-        mainNav.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        menuBtn.textContent = '☰';
+    /* ---------- منوی موبایل ---------- */
+    var menuBtn = $('#menuBtn');
+    var mainNav = $('#mainNav');
+    function setMenu(open) {
+        mainNav.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuBtn.setAttribute('aria-label', open ? 'بستن منو' : 'باز کردن منو');
+        menuBtn.innerHTML = '<svg class="ico"><use href="#' + (open ? 'i-x' : 'i-menu') + '"/></svg>';
+    }
+    menuBtn.addEventListener('click', function () { setMenu(!mainNav.classList.contains('open')); });
+    $$('#mainNav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    document.addEventListener('click', function (e) {
+        if (mainNav.classList.contains('open') && !mainNav.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
     });
-});
 
+    /* ---------- هایلایت منوی بخش فعال ---------- */
+    var navLinks = $$('#mainNav a');
+    var linkById = {};
+    navLinks.forEach(function (a) { linkById[a.getAttribute('href').slice(1)] = a; });
 
-// SCROLL ANIMATION
+    if ('IntersectionObserver' in window) {
+        var spy = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+                if (en.isIntersecting && linkById[en.target.id]) {
+                    navLinks.forEach(function (l) { l.classList.remove('active'); });
+                    linkById[en.target.id].classList.add('active');
+                }
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        $$('main section[id]').forEach(function (s) { if (linkById[s.id]) spy.observe(s); });
 
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
+        /* ---------- انیمیشن ظاهر شدن ---------- */
+        var reveal = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+                if (en.isIntersecting) {
+                    en.target.classList.add('visible');
+                    reveal.unobserve(en.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        $$('.reveal').forEach(function (el) { reveal.observe(el); });
+    } else {
+        $$('.reveal').forEach(function (el) { el.classList.add('visible'); });
+    }
+
+    /* ---------- گالری و لایت‌باکس ---------- */
+    var thumbs = $$('#thumbs .thumb');
+    var shots = thumbs.map(function (t) { return { src: t.dataset.src, title: t.dataset.title }; });
+    var current = 0;
+
+    var shotMain = $('#shotMain');
+    var shotTitle = $('#shotTitle');
+    var shotCount = $('#shotCount');
+
+    function showShot(i) {
+        current = (i + shots.length) % shots.length;
+        var s = shots[current];
+        shotMain.classList.add('fade');
+        setTimeout(function () {
+            shotMain.src = s.src;
+            shotMain.alt = s.title;
+            shotMain.classList.remove('fade');
+        }, 140);
+        shotTitle.textContent = s.title;
+        shotCount.textContent = toFa(current + 1) + ' از ' + toFa(shots.length);
+        thumbs.forEach(function (t, k) { t.setAttribute('aria-selected', k === current ? 'true' : 'false'); });
+        thumbs[current].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        if (lightbox.classList.contains('active')) fillLightbox();
+    }
+
+    thumbs.forEach(function (t, k) { t.addEventListener('click', function () { showShot(k); }); });
+    $('#shotPrev').addEventListener('click', function () { showShot(current - 1); });
+    $('#shotNext').addEventListener('click', function () { showShot(current + 1); });
+
+    var lightbox = $('#lightbox');
+    var lbImage = $('#lbImage');
+    var lastFocus = null;
+
+    function fillLightbox() {
+        var s = shots[current];
+        lbImage.src = s.src;
+        lbImage.alt = s.title;
+        $('#lbTitle').textContent = s.title;
+        $('#lbCount').textContent = toFa(current + 1) + ' از ' + toFa(shots.length);
+    }
+    function openLightbox() {
+        lastFocus = document.activeElement;
+        fillLightbox();
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        $('#lbClose').focus();
+    }
+    function closeLightbox() {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+        if (lastFocus) lastFocus.focus();
+    }
+
+    $('#openShot').addEventListener('click', openLightbox);
+    $('#lbClose').addEventListener('click', closeLightbox);
+    $('#lbPrev').addEventListener('click', function () { showShot(current - 1); });
+    $('#lbNext').addEventListener('click', function () { showShot(current + 1); });
+    lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+
+    document.addEventListener('keydown', function (e) {
+        if (!lightbox.classList.contains('active')) return;
+        if (e.key === 'Escape') closeLightbox();
+        /* چون صفحه راست‌چین است: فلش چپ = بعدی، فلش راست = قبلی */
+        if (e.key === 'ArrowLeft')  showShot(current + 1);
+        if (e.key === 'ArrowRight') showShot(current - 1);
+    });
+
+    /* کشیدن انگشت روی موبایل */
+    var touchX = null;
+    lightbox.addEventListener('touchstart', function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+    lightbox.addEventListener('touchend', function (e) {
+        if (touchX === null) return;
+        var dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 50) showShot(current + (dx < 0 ? 1 : -1));
+        touchX = null;
+    }, { passive: true });
+
+    /* ---------- دکمه‌هایی که متن فرم را از پیش پر می‌کنند ---------- */
+    $$('[data-prefill]').forEach(function (a) {
+        a.addEventListener('click', function () {
+            $('#customerMessage').value = a.dataset.prefill;
+            setTimeout(function () { $('#customerName').focus({ preventScroll: true }); }, 700);
+        });
+    });
+
+    /* ---------- فرم درخواست (ارسال به Google Apps Script) ---------- */
+    var form = $('#requestForm');
+    var statusBox = $('#formStatus');
+    var submitBtn = $('#submitBtn');
+    var submitText = submitBtn.textContent;
+
+    function showStatus(type, text) {
+        statusBox.className = 'form-status show ' + type;
+        statusBox.textContent = text;
+    }
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        if (form.elements.website.value) return; /* ربات */
+
+        var name = form.elements.customerName.value.trim();
+        var phone = toEn(form.elements.customerPhone.value).replace(/[\s\-]/g, '');
+
+        if (!name) {
+            showStatus('error', 'لطفاً نام و نام خانوادگی خود را وارد کنید.');
+            form.elements.customerName.focus();
+            return;
         }
+        if (!/^09\d{9}$/.test(phone)) {
+            showStatus('error', 'لطفاً شماره همراه ۱۱ رقمی و معتبر وارد کنید؛ مثلاً 09111234567.');
+            form.elements.customerPhone.focus();
+            return;
+        }
+
+        var data = new URLSearchParams();
+        data.append('customerName', name);
+        data.append('customerPhone', phone);
+        data.append('customerBusiness', form.elements.customerBusiness.value.trim());
+        data.append('customerMessage', form.elements.customerMessage.value.trim());
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'در حال ارسال...';
+        statusBox.className = 'form-status';
+
+        fetch(form.getAttribute('action'), { method: 'POST', mode: 'no-cors', body: data })
+            .then(function () {
+                showStatus('success', 'درخواست شما ثبت شد. در اولین فرصت با شما تماس می‌گیریم. سپاس از اعتماد شما.');
+                form.reset();
+            })
+            .catch(function () {
+                showStatus('error', 'ارسال انجام نشد. لطفاً دوباره تلاش کنید یا از طریق تماس و واتساپ با ما در ارتباط باشید.');
+            })
+            .then(function () {
+                submitBtn.disabled = false;
+                submitBtn.textContent = submitText;
+            });
     });
-}, {
-    threshold: 0.12
-});
 
-document.querySelectorAll('.reveal').forEach(item => {
-    observer.observe(item);
-});
-
-
-// GALLERY LIGHTBOX
-
-function openImage(src) {
-    const lightbox = document.getElementById('lightbox');
-    document.getElementById('lightboxImage').src = src;
-    lightbox.classList.add('active');
-}
-
-function closeImage() {
-    document.getElementById('lightbox').classList.remove('active');
-}
-
-document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-        closeImage();
-    }
-});
-
-
-// CONTACT FORM - GOOGLE APPS SCRIPT EMAIL
-document.getElementById('requestForm').addEventListener('submit', function(e) {
-    const form = this;
-    const endpoint = form.getAttribute('action');
-
-    if (!endpoint || endpoint.includes('PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE')) {
-        e.preventDefault();
-        alert('فرم هنوز به سامانه ثبت درخواست متصل نشده است. ابتدا آدرس وب‌اپ Google Apps Script را در فایل سایت قرار دهید.');
-        return;
-    }
-
-    const phone = document.getElementById('customerPhone').value.trim();
-    if (!/^09[0-9]{9}$/.test(phone)) {
-        e.preventDefault();
-        alert('لطفاً شماره همراه ۱۱ رقمی و معتبر وارد کنید.');
-        return;
-    }
-});
-
-// CURRENT YEAR
-
-document.getElementById('year').textContent =
-    new Intl.DateTimeFormat('fa-IR', {year: 'numeric'}).format(new Date());
-
+    /* ---------- سال جاری ---------- */
+    $('#year').textContent = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric' }).format(new Date());
+})();
 </script>
 
 </body>
